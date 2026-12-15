@@ -1,0 +1,1465 @@
+@import "tailwindcss";
+
+/* Tokens. Dark is the default; .on-paper flips a section to paper. */
+:root {
+  --ink: #0c0c0d;
+  --paper: #f3efe6;
+  --signal: #c8ff2e;
+  --mute: #8b8b85;
+  --rust: #ff5a1f;
+
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --fg-mute: var(--mute);
+  --line: rgb(139 139 133 / 0.2);
+
+  --gutter: 24px;
+  --margin: clamp(20px, 4vw, 48px);
+  --maxw: 1280px;
+  --nav-h: 56px;
+  --section: clamp(88px, 10vw, 140px);
+
+  color-scheme: dark;
+}
+
+.on-paper {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-mute: #5c5a54;
+  --line: rgb(12 12 13 / 0.16);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-signal: var(--signal);
+  --color-rust: var(--rust);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-mute: var(--fg-mute);
+  --color-line: var(--line);
+
+  --font-display: var(--nf-display), "Arial Narrow", sans-serif;
+  --font-serif: var(--nf-serif), "Times New Roman", serif;
+  --font-sans: var(--nf-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--nf-mono), ui-monospace, Menlo, monospace;
+
+  --text-section: clamp(2.5rem, 7vw, 6rem);
+  --text-section--line-height: 0.95;
+  --text-section--letter-spacing: -0.03em;
+}
+
+/* Sized so the headline's longest line fits in nine columns, beside the photo */
+@utility text-hero {
+  font-size: clamp(3rem, 6.2vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* Outlined type. Drawn with shadows: text-stroke shows the variable font's overlapping contours. */
+@utility text-outline {
+  color: var(--bg);
+  text-shadow:
+    1px 0 var(--fg),
+    -1px 0 var(--fg),
+    0 1px var(--fg),
+    0 -1px var(--fg),
+    1px 1px var(--fg),
+    -1px -1px var(--fg),
+    1px -1px var(--fg),
+    -1px 1px var(--fg);
+}
+
+/* Mono label: section numbers, captions, tags */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Base */
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 24px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+.on-paper :focus-visible {
+  outline-color: var(--ink);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--margin);
+  top: 8px;
+  z-index: 60;
+  transform: translateY(-160%);
+  background: var(--signal);
+  color: var(--ink);
+  padding: 10px 14px;
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Links and buttons */
+
+.link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--line);
+  transition: text-decoration-color 150ms linear;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition:
+    background-color 150ms linear,
+    color 150ms linear,
+    border-color 150ms linear;
+}
+.btn-primary {
+  background: var(--signal);
+  color: var(--ink);
+}
+.btn-primary:hover {
+  background: var(--paper);
+}
+.btn-line {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+.btn-line:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn-sm {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.875rem;
+}
+/* The nav button tightens on phones so the name, lens toggle and button fit on one line */
+@media (max-width: 639px) {
+  .nav-cta {
+    padding: 0 12px;
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 389px) {
+  .nav-cta {
+    padding: 0 9px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Placeholders to fill before publishing. In the components layer so a utility can resize one in context. */
+
+@layer components {
+  .todo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    padding: 0 0.4em;
+    border: 1px dashed currentColor;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    font-style: normal;
+    line-height: 1.5;
+    vertical-align: 0.08em;
+  }
+  .todo::before {
+    content: "TODO";
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Marketing lens: hidden until the nav toggle sets data-lens on html */
+
+.lens-tag {
+  display: none;
+  border-left: 2px solid var(--signal);
+  padding-left: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--fg-mute);
+}
+.on-paper .lens-tag {
+  border-left-color: var(--ink);
+}
+[data-lens="on"] .lens-tag {
+  display: block;
+}
+.lens-tag strong {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* Scroll progress: CSS only, where scroll driven animations are supported */
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Smooth scroll (Lenis) */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor, desktop only */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+}
+.cursor-dot {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+.cursor-bubble {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--signal);
+  transform: scale(0);
+  transform-origin: 0 0;
+}
+.cursor-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor #idea-panel,
+html.has-cursor #idea-panel * {
+  cursor: auto !important;
+}
+
+/* Hero headline. The intro is CSS: each character holds its scatter values and its own delay.
+   Transforms only, so it runs off the main thread. */
+
+.hero-title .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero-title .ch {
+  display: inline-block;
+  font-variation-settings: "wdth" var(--wd-now, 100);
+}
+.hero-title .pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 0 0.16em 0 0.08em;
+  margin-left: 0.02em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.hero-title .pill .ch {
+  font-variation-settings: normal;
+}
+.pill-bg {
+  position: absolute;
+  inset: 0.14em 0 0.04em;
+  z-index: -1;
+  border-radius: 4px;
+  background: var(--signal);
+  transform-origin: 0 50%;
+}
+.pill-ripple {
+  position: absolute;
+  top: 58%;
+  left: 58%;
+  width: 0.6em;
+  height: 0.6em;
+  margin: -0.3em 0 0 -0.3em;
+  z-index: -1;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  opacity: 0;
+}
+.hero-arrow {
+  position: absolute;
+  top: 58%;
+  left: 58%;
+  z-index: 2;
+  width: max(16px, 0.2em);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Until the fonts are in (or 1.5s pass), the headline, name and photo stay hidden and every hero
+   animation waits at its first frame. The boot script in app/layout.tsx removes hero-wait. */
+.hero-wait .hero-title,
+.hero-wait .hero-name,
+.hero-wait .hero-photo {
+  visibility: hidden;
+}
+.hero-wait #top *,
+.hero-wait #top *::before,
+.hero-wait #top *::after {
+  animation-play-state: paused !important;
+}
+
+/* Hero build. components/hero/HeroBuild.tsx plays the intro like a shared design file: agent cursors
+   join, drag guides and labelled frames over the layout, type the name, scan in the portrait and
+   drop in the intro and buttons, then leave. The boot script adds hero-build (only with motion
+   allowed), which holds every part hidden until its turn. */
+.hero-build .hero-name-ch,
+.hero-build .hero-photo,
+.hero-build .hero-copy > *,
+.hero-build .hero-actions > *,
+.hero-build .hero-cursor {
+  opacity: 0;
+}
+.hero-name-ch {
+  display: inline-block;
+}
+.hero-status-live,
+.hero-status-bar {
+  display: none;
+}
+.hero-build .hero-status-final {
+  display: none;
+}
+.hero-build .hero-status-live,
+.hero-build .hero-status-bar {
+  display: block;
+}
+
+.hero-build-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.agent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  will-change: transform;
+}
+.agent svg {
+  width: 12px;
+  flex: none;
+  fill: var(--c);
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.agent span,
+.bframe-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: var(--c);
+  color: var(--t);
+}
+.agent span {
+  margin: 12px 0 0 -2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.guide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--c);
+  opacity: 0.75;
+}
+.bframe {
+  position: absolute;
+  border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 9%, transparent);
+}
+.bframe-tag {
+  position: absolute;
+  left: -1px;
+  bottom: 100%;
+  margin-bottom: 3px;
+  padding: 1px 6px;
+}
+.bscan {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  background: var(--c);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title.play:not(.settled) .ch {
+    animation: hero-snap 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--d)) both;
+  }
+  .hero-title.play:not(.settled) .messy .ch {
+    animation:
+      hero-snap 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--d)) both,
+      hero-from-rust 0.6s ease-out 0.45s both;
+  }
+  .hero-title.play:not(.settled) .pill .ch {
+    animation:
+      hero-snap 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--d)) both,
+      hero-from-fg 0.2s linear 1.2s both;
+  }
+  .hero-title.play:not(.settled) .pill-bg {
+    animation: hero-pill 0.45s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both;
+  }
+  .hero-title.play:not(.settled) .pill {
+    animation: hero-press 0.22s ease-in-out 1.85s both;
+  }
+  .hero-title.play:not(.settled) .pill-ripple {
+    animation: hero-ripple 0.6s ease-out 1.9s both;
+  }
+  .hero-title.play:not(.settled) .hero-arrow {
+    animation: hero-arrow 1.5s 1.25s both;
+  }
+  .hero-cursor-float {
+    animation: cursor-drift calc(5s + var(--i) * 0.8s) ease-in-out calc(var(--i) * -1.7s) infinite alternate;
+  }
+}
+
+/* Hero layout, on paper so it stands apart from the dark page below. Narrower screens stack the name,
+   portrait, intro and buttons. From 1200px the name spans the middle of the screen, the portrait
+   stands in the centre column down to the bottom edge with its head over the name, the intro sits
+   bottom left and the buttons bottom right. */
+.hero-stage {
+  --pad: clamp(16px, 2.5vw, 40px);
+  --inner: min(100vw - 2 * var(--pad), 1760px);
+  --name-size: min(calc(var(--inner) / 2.45), 42svh);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px max(var(--pad), (100vw - 1760px) / 2) 48px;
+}
+.hero-name {
+  position: relative;
+  z-index: 0;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: var(--name-size);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--rust);
+  user-select: none;
+}
+.hero-figure {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  width: min(72%, 380px);
+  /* The cut-out's own shape (623 by 887), so nothing is cropped */
+  aspect-ratio: 623 / 887;
+  margin-top: calc(var(--name-size) * -0.5);
+}
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+/* A normal photo fades out at the top and sides, so it sits in the page instead of on it */
+.hero-photo-fade {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 28%),
+    linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 28%),
+    linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  margin-top: 40px;
+}
+/* Two full-width buttons, one above the other */
+.hero-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 420px);
+  margin-top: 32px;
+}
+.hero-actions .btn {
+  min-height: 56px;
+  font-size: 1rem;
+}
+.on-paper .btn-primary:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Cursor tags, like collaborators in a design file */
+.hero-cursor {
+  position: absolute;
+  z-index: 3;
+  left: var(--mx);
+  top: var(--my);
+  pointer-events: none;
+}
+.hero-cursor-float {
+  display: flex;
+  align-items: flex-start;
+}
+.hero-cursor-arrow {
+  width: 13px;
+  flex: none;
+  fill: var(--c);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.hero-cursor-label {
+  margin: 13px 0 0 -2px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: var(--c);
+  color: var(--t);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.hero-cursor[data-tone="signal"] {
+  --c: var(--signal);
+  --t: var(--ink);
+}
+.hero-cursor[data-tone="paper"] {
+  --c: #fff;
+  --t: var(--ink);
+}
+.hero-cursor[data-tone="rust"] {
+  --c: var(--rust);
+  --t: var(--paper);
+}
+.hero-cursor[data-tone="line"] {
+  --c: var(--ink);
+  --t: var(--paper);
+}
+.hero-cursor[data-tone="line"] .hero-cursor-arrow {
+  stroke: var(--paper);
+}
+/* The owner's cursor: the handle, in ink and lime, a size up */
+.hero-cursor[data-tone="owner"] {
+  --c: var(--ink);
+  --t: var(--signal);
+}
+.hero-cursor[data-tone="owner"] .hero-cursor-arrow {
+  width: 15px;
+  fill: var(--signal);
+}
+.hero-cursor[data-tone="owner"] .hero-cursor-label {
+  margin-top: 15px;
+  padding: 5px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* The status pill at the portrait's foot. During the build it shows the agents and layers and a progress bar. */
+.hero-status {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 9px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--paper);
+  translate: -50% 0;
+}
+.hero-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--signal);
+}
+.hero-status-text {
+  display: grid;
+}
+.hero-status-text > * {
+  grid-area: 1 / 1;
+}
+.hero-status-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--signal);
+  transform-origin: 0 50%;
+}
+
+@media (min-width: 1200px) {
+  .hero-stage {
+    --name-size: min(calc(var(--inner) / 2.45), (100svh - var(--nav-h) - 360px) / 0.8);
+    --figure-h: min(calc((100svh - var(--nav-h)) * 0.82), calc(var(--inner) * 0.5));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    min-height: calc(100svh - var(--nav-h));
+    padding-block: 16px 40px;
+  }
+  .hero-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .hero-figure {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: end;
+    justify-self: center;
+    width: auto;
+    height: var(--figure-h);
+    margin: 0 0 -40px;
+  }
+  .hero-copy {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    /* Stops short of the portrait's sleeve */
+    max-width: 25rem;
+    margin: 0;
+  }
+  .hero-actions {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+    width: clamp(300px, 24vw, 380px);
+    margin: 0;
+  }
+  .hero-cursor {
+    left: var(--x);
+    top: var(--y);
+  }
+  .hero-status {
+    bottom: 64px;
+  }
+}
+
+@keyframes cursor-drift {
+  to {
+    transform: translate(8px, -10px);
+  }
+}
+@keyframes hero-snap {
+  from {
+    transform: translate(var(--x), var(--y)) rotate(var(--r)) scaleX(var(--sx));
+  }
+}
+@keyframes hero-from-rust {
+  from {
+    color: var(--rust);
+  }
+}
+@keyframes hero-from-fg {
+  from {
+    color: var(--fg);
+  }
+}
+@keyframes hero-pill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes hero-press {
+  50% {
+    transform: scale(0.94);
+  }
+}
+@keyframes hero-ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+/* Glides in, clicks at 40 to 48 percent, rests, then drifts away */
+@keyframes hero-arrow {
+  0% {
+    transform: translate(3.5em, 2.4em);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+  40% {
+    transform: none;
+    opacity: 1;
+  }
+  44% {
+    transform: scale(0.85);
+  }
+  48% {
+    transform: none;
+  }
+  75% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate(0.4em, 0.4em);
+    opacity: 0;
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Marquee of competency titles: outlined, filled on hover */
+
+.marquee {
+  overflow: hidden;
+  padding-block: clamp(18px, 2.5vw, 32px);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+.marquee-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  padding-right: clamp(24px, 3vw, 48px);
+}
+.marquee-item {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  transition: color 200ms linear;
+}
+.marquee-item:hover {
+  color: var(--fg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Proof */
+
+.proof-row > p:first-child {
+  font-size: clamp(4.5rem, 14vw, 12.5rem);
+}
+.proof-unit {
+  font-size: 0.28em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+/* Case files */
+
+.case {
+  position: relative;
+}
+.case-inner {
+  position: relative;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.case-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .case {
+    position: sticky;
+    top: var(--nav-h);
+  }
+  .case-inner {
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--nav-h));
+  }
+}
+.case-index {
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 11vw, 10.5rem);
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+}
+
+/* Frame shared by the case visuals. In the components layer so utilities such as p-0 override it. */
+@layer components {
+  .vis {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px;
+  }
+}
+
+/* 01 QuibbleAI: booking flow. Steps and week cells switch state; only opacity and transforms move. */
+.flow-step {
+  display: grid;
+  grid-template-columns: auto 1fr minmax(60px, 30%);
+  align-items: center;
+  gap: 16px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  opacity: 0.35;
+  transition: opacity 250ms linear;
+}
+.flow-step[data-state="now"],
+.flow-step[data-state="done"] {
+  opacity: 1;
+}
+.flow-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 28px;
+  border: 1px solid var(--fg);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.flow-fill {
+  position: absolute;
+  inset: -1px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.flow-step[data-state="done"] .flow-num {
+  color: var(--ink);
+}
+.flow-step[data-state="done"] .flow-fill {
+  transform: none;
+}
+.flow-bar {
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.flow-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.flow-step[data-state="done"] .flow-bar > span {
+  transform: none;
+}
+.flow-step[data-state="now"] .flow-bar > span {
+  transform: none;
+  transition: transform 850ms linear;
+}
+.week-cell,
+.day {
+  position: relative;
+  overflow: hidden;
+  background: var(--line);
+}
+.week-cell {
+  height: 10px;
+}
+.week-cell > span,
+.day-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.week-cell[data-on] > span,
+.day[data-on] .day-fill {
+  transform: none;
+}
+
+/* 03 Uniflik: twenty days. Each bar fills from the bottom; the dot on top is that morning's stand-up. */
+.day {
+  height: 100%;
+  overflow: visible;
+}
+.day-fill {
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.day-standup {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  background: var(--fg);
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+.day[data-on] .day-standup {
+  opacity: 1;
+}
+.beat {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.35;
+  transition: opacity 250ms linear;
+}
+.beat[data-on] {
+  opacity: 1;
+  border-color: var(--signal);
+}
+
+/* 02 SitesforUX: placeholder page scrolls inside the browser frame while it is on screen */
+.browser-page {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .browser-view[data-run] .browser-page {
+    animation: browser-scroll 18s linear infinite;
+  }
+}
+@keyframes browser-scroll {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* 01 QuibbleAI: agent builder wireframe. Blocks, links and the active sidebar row switch on in order. */
+.pf-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  opacity: 0.3;
+  transform: translateY(4px);
+  transition:
+    opacity 250ms linear,
+    transform 400ms cubic-bezier(0.2, 0.7, 0.1, 1),
+    border-color 250ms linear;
+}
+.pf-block[data-on] {
+  opacity: 1;
+  transform: none;
+  border-color: var(--fg-mute);
+}
+.pf-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--fg-mute);
+  border-radius: 2px;
+  transition: background-color 250ms linear;
+}
+.pf-block[data-on] .pf-dot {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.pf-bar {
+  display: block;
+  height: 4px;
+  background: var(--line);
+}
+.pf-block[data-on] .pf-bar {
+  background: var(--fg-mute);
+}
+.pf-link {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+.pf-fork {
+  display: block;
+  height: 10px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.pf-join {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.pf-link[data-on] {
+  background: var(--signal);
+}
+.pf-fork[data-on] {
+  border-color: var(--signal);
+}
+.pf-nav {
+  display: block;
+  height: 6px;
+  background: var(--line);
+  transition: background-color 250ms linear;
+}
+.pf-nav[data-on] {
+  background: var(--signal);
+}
+
+/* Experience timeline. Lit by default; ExperienceMotion arms it so stops light as they are reached. */
+
+.timeline {
+  position: relative;
+  padding-left: 44px;
+}
+.tl-track {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
+  width: 1px;
+  background: var(--line);
+}
+.tl-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform-origin: 50% 0;
+}
+.tl-node {
+  position: relative;
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+.tl-node:last-child {
+  padding-bottom: 0;
+}
+/* The line stops at the last stop: cover the track below it */
+.tl-node:last-child::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  bottom: -12px;
+  left: -44px;
+  width: 15px;
+  background: var(--bg);
+}
+.tl-dot {
+  position: absolute;
+  top: 2px;
+  left: -44px;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+}
+.tl-dot::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: var(--signal);
+  outline: 1px solid var(--fg);
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.tl-title,
+.tl-lines {
+  transition:
+    opacity 400ms linear,
+    transform 500ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.armed .tl-node:not(.lit) .tl-dot::after {
+  transform: scale(0);
+}
+.armed .tl-node:not(.lit) .tl-title {
+  opacity: 0.3;
+}
+.armed .tl-node:not(.lit) .tl-lines {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Outside work: an endless row of photo cards. The list is rendered twice and slides left by exactly
+   one copy, so the loop has no seam. Hovering or focusing a card pauses it. With reduced motion the
+   row stands still and scrolls sideways instead. */
+.loop {
+  overflow: hidden;
+}
+.loop-track {
+  display: flex;
+  width: max-content;
+  animation: loop 56s linear infinite;
+}
+.loop:hover .loop-track,
+.loop:focus-within .loop-track {
+  animation-play-state: paused;
+}
+@keyframes loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loop {
+    overflow-x: auto;
+  }
+  .loop-track {
+    animation: none;
+    padding-inline: max(var(--margin), calc((100vw - var(--maxw)) / 2));
+  }
+  .loop-track > [aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* A card: the photo in colour, a fade up from the bottom, and the title. On hover (or focus) the fade
+   covers the card, the line of text opens, and both move to the middle. */
+.ocard {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  flex: none;
+  width: min(84vw, 520px);
+  aspect-ratio: 16 / 9;
+  margin-right: 16px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--line);
+  outline-offset: 3px;
+}
+.ocard-img {
+  transition: transform 0.9s var(--ease);
+}
+.ocard-fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 70%;
+  background-image: linear-gradient(to top, rgb(12 12 13 / 0.92), rgb(12 12 13 / 0));
+  transition:
+    height 0.6s var(--ease),
+    background-color 0.6s var(--ease);
+}
+.ocard-text {
+  position: absolute;
+  inset-inline: 20px;
+  top: 100%;
+  transform: translateY(calc(-100% - 20px));
+  text-align: center;
+  color: var(--paper);
+  transition:
+    top 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+.ocard-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    grid-template-rows 0.6s var(--ease),
+    opacity 0.35s linear,
+    transform 0.6s var(--ease);
+}
+.ocard-sub > p {
+  min-height: 0;
+  overflow: hidden;
+}
+.ocard:is(:hover, :focus-visible) .ocard-fade {
+  height: 100%;
+  background-color: rgb(12 12 13 / 0.5);
+}
+.ocard:is(:hover, :focus-visible) .ocard-text {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ocard:is(:hover, :focus-visible) .ocard-sub {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s, 0.12s, 0s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ocard:hover .ocard-img {
+    transform: scale(1.05);
+  }
+}
+
+/* What you actually get: a bento of four tiles, feature on top, benefit below. One tall, two stacked
+   beside it, one wide in signal green. */
+.bento {
+  display: flex;
+  flex-direction: column;
+  min-height: 15rem;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in oklab, var(--fg) 3%, transparent);
+  transition: border-color 0.3s ease;
+}
+.bento:hover {
+  border-color: color-mix(in oklab, var(--fg) 30%, transparent);
+}
+.bento-signal {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+.bento-signal:hover {
+  border-color: var(--color-signal);
+}
+@media (min-width: 1024px) {
+  .bento {
+    padding: 2.25rem;
+  }
+}
+/* Not for everyone: the margin mark fills when its row is hovered */
+.segment-mark {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--fg);
+  transition: background-color 200ms linear;
+}
+.segment:hover .segment-mark {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+/* Quadrants (SWOT and 4Ps): hovering one dims the rest */
+.quad {
+  transition: opacity 250ms linear;
+}
+@media (hover: hover) {
+  .quads:has(.quad:hover) .quad:not(:hover) {
+    opacity: 0.35;
+  }
+}
+.scan-letter {
+  position: absolute;
+  top: 0.08em;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 12vw, 11rem);
+  font-weight: 800;
+  line-height: 0.8;
+  transition: color 250ms linear;
+  pointer-events: none;
+}
+.quad:nth-child(odd) .scan-letter {
+  right: var(--gutter);
+}
+.quad:hover .scan-letter {
+  color: var(--signal);
+}
+.p-word {
+  position: relative;
+  padding-bottom: 0.08em;
+}
+.p-word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.quad:hover .p-word::after {
+  transform: none;
+}
+
+/* Idea panel: full screen, native popover */
+
+.idea-panel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+.idea-panel textarea {
+  width: 100%;
+  min-height: 40vh;
+  resize: vertical;
+  padding: 16px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--paper);
+}
+.idea-panel textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #fff;
+    --fg: #000;
+    --fg-mute: #333;
+    --line: #bbb;
+  }
+  .no-print,
+  .idea-panel {
+    display: none !important;
+  }
+  .lens-tag {
+    display: block !important;
+  }
+}

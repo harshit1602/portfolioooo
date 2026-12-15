@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.vercel
+/screenshots/
+
+# Local only: the reference video and photos the site does not use
+/public/build.mp4
+/public/Hacktheleagu120.jpg
+/public/crowdsource learning program.jpg
+/public/IMG-20260706-WA0071.jpg.jpeg
+/public/harshit.jpg
+/public/harshit.png

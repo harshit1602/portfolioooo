@@ -1,0 +1,61 @@
+# Harshit Goyal | I build products
+
+A one-page portfolio for Harshit Goyal (PGDM, IMT Ghaziabad). It has a Marketing lens toggle and a `/report` page that maps each marketing concept to the section that carries it.
+
+## Run it
+
+Needs Node 20 or newer.
+
+```powershell
+npm install
+```
+
+```powershell
+npm run dev
+```
+
+Open http://localhost:3000. Add `?lens=1` to the URL to open the page with the marketing lens on.
+
+- `npm run build` makes a production build.
+- `npm run lint` and `npm run typecheck` check the code.
+
+## Edit the copy
+
+Every word on the site is in `content/content.ts`, copied from `content.md`, which was converted from `content.docx`.
+
+- Anything in `[square brackets]` shows as a dashed TODO tag. Replace it with the real thing.
+- Links (email, LinkedIn, Medium, SitesforUX) are in the `links` object at the top of the file.
+- The Writing section reads your latest posts from the Medium feed of `links.medium` (`lib/medium.ts`), and refreshes every 6 hours.
+- Outside work photos go in `public/outside/`. Point each card's `image` in `outside.items` at its photo.
+- Replace `public/cv.pdf` with the real CV, keeping the same file name.
+- The hero photo is `public/harshit.jpg`. To swap it, replace the file, or change `hero.photo.src`. `hero.photo.focus` moves the crop (for example `"50% 30%"` shows more of the top).
+- Everything still to fill in is listed in [TODO.md](TODO.md).
+- The check against the brief is in [AUDIT.md](AUDIT.md).
+
+## Structure
+
+```
+app/              layout (fonts, metadata, JSON-LD), page, /report, 404, OG image, sitemap, robots
+components/
+  hero/           headline intro, marquee
+  cases/          Case files panels and their visuals
+  experience/     timeline
+  sections/       every other section, each with its own motion file where it moves
+  nav/ idea/ ui/  nav bar, footer, messy idea panel, small shared pieces
+  motion/         smooth scroll, custom cursor, magnetic buttons
+content/content.ts  all copy and links
+lib/              fonts, motion loader, in-view hook
+```
+
+## Dependencies
+
+- **next, react, react-dom:** the framework.
+- **gsap:** scroll-linked motion: the proof count-up, stacking panels, timeline, map dot and text reveals. It loads after the first interaction, so it never delays the first paint.
+- **lenis:** smooth scrolling. It loads the same way.
+
+## Deploy to Vercel
+
+1. Push this folder to a GitHub repository.
+2. In Vercel, choose Add New, then Project, and import the repository. The defaults are correct.
+3. In Settings, then Environment Variables, add `NEXT_PUBLIC_SITE_URL` with the final URL.
+4. Deploy, then run PageSpeed Insights on the live URL.

@@ -1,0 +1,60 @@
+import { closing, hero, links } from "@/content/content";
+import { SectionHead } from "@/components/ui/SectionHead";
+import { IdeaTrigger } from "@/components/idea/IdeaTrigger";
+import { TodoChip } from "@/components/ui/TodoChip";
+import { ClosingMotion } from "./ClosingMotion";
+
+function OutLink({ href, label }: { href: string; label: string }) {
+  if (!href) return <TodoChip>{label}</TodoChip>;
+  return (
+    <a href={href} className="btn btn-line" target="_blank" rel="noreferrer" data-cursor="visit">
+      {label}
+      <span aria-hidden="true">&nbsp;↗</span>
+    </a>
+  );
+}
+
+/** The last ask, set huge, with every way to reach me under it. */
+export function Closing() {
+  const { buttons } = closing;
+  return (
+    <section id={closing.id} aria-labelledby="closing-title" className="wrap pt-[var(--section)] pb-16 md:pb-24">
+      <SectionHead num="11" lens={closing.lens} />
+      <h2
+        id="closing-title"
+        className="closing-title mt-8 font-display text-[clamp(3.5rem,10.5vw,10rem)] leading-[0.94] font-extrabold tracking-[-0.045em]"
+      >
+        {closing.headline}
+      </h2>
+
+      <div className="grid-12 mt-12 gap-y-10 md:mt-16">
+        <p className="col-span-12 max-w-[32em] text-[clamp(1.125rem,1.5vw,1.3rem)] md:col-span-6">{closing.line}</p>
+        <div className="col-span-12 flex flex-wrap items-center gap-3 md:col-span-6 md:justify-end md:self-end">
+          <IdeaTrigger data-magnetic="">{hero.primaryCta}</IdeaTrigger>
+          {links.email ? (
+            <a href={`mailto:${links.email}`} className="btn btn-line" data-cursor="mail">
+              {buttons.email}
+            </a>
+          ) : (
+            <TodoChip>{buttons.email}</TodoChip>
+          )}
+        </div>
+      </div>
+
+      <ul className="mt-14 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+        <li>
+          <OutLink href={links.linkedin} label={buttons.linkedin} />
+        </li>
+        <li>
+          <OutLink href={links.medium} label={buttons.medium} />
+        </li>
+        <li>
+          <a href={links.cv} download className="btn btn-line" data-cursor="save">
+            {buttons.cv}
+          </a>
+        </li>
+      </ul>
+      <ClosingMotion />
+    </section>
+  );
+}

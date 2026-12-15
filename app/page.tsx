@@ -1,0 +1,44 @@
+import { SiteNav } from "@/components/nav/SiteNav";
+import { SiteFooter } from "@/components/nav/SiteFooter";
+import { IdeaPanel } from "@/components/idea/IdeaPanel";
+import { Hero } from "@/components/hero/Hero";
+import { Proof } from "@/components/sections/Proof";
+import { CaseFiles } from "@/components/cases/CaseFiles";
+import { Experience } from "@/components/experience/Experience";
+import { Outside } from "@/components/sections/Outside";
+import { Writing } from "@/components/sections/Writing";
+import { Value } from "@/components/sections/Value";
+import { Segments } from "@/components/sections/Segments";
+import { Positioning } from "@/components/sections/Positioning";
+import { Scan } from "@/components/sections/Scan";
+import { Story } from "@/components/sections/Story";
+import { Closing } from "@/components/sections/Closing";
+
+/* Section numbers on the page follow this order, starting after the hero. Outside work and Writing
+   sit right after Experience, so the photos and posts are seen early. */
+export default function Home() {
+  return (
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <SiteNav />
+      <main id="main">
+        <Hero />
+        <Proof />
+        <CaseFiles />
+        <Experience />
+        <Outside />
+        <Writing />
+        <Value />
+        <Segments />
+        <Positioning />
+        <Scan />
+        <Story />
+        <Closing />
+      </main>
+      <SiteFooter />
+      <IdeaPanel />
+    </>
+  );
+}
