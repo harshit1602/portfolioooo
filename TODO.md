@@ -19,7 +19,6 @@ Each item below shows on the site as a dashed **TODO** tag until you fill it in.
 | --- | --- | --- | --- |
 | 8 | `[2 or 3 screenshots, if allowed]` | Case files 01, the right half (the platform) | Confirm with QuibbleAI first. Then put the images in `public/` and replace the wireframe in `components/cases/visuals/AgentPlatform.tsx` with `<Image>` tags. |
 | 8b | Platform copy | Case files 01, right half | Check the new wording in `cases.quibble.platform`: a lead line (`lead`) and three steps (`steps`: Research, Design, Review). It says you designed a new platform for creating AI voice agents rather than redesigning one, and keeps the doc's lines about rival platforms, screen-by-screen design and founder reviews. |
-| 11 | `[confirm]` off-screen interests | 04 Outside work, the line under the cards | Check the list in `outside.offScreen`, then remove ` [confirm]`. |
 
 ## Decisions the doc leaves to you
 

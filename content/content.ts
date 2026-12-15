@@ -354,7 +354,7 @@ export const outside = {
     { title: "IMT’s junior PRISM team", text: "I’m on IMT’s junior PRISM team.", ...OUTSIDE_PHOTO },
     { title: "MarkUp club competition", text: "Runner-up in the MarkUp club competition.", ...OUTSIDE_PHOTO },
   ] satisfies OutsideItem[] as OutsideItem[],
-  offScreen: "Off screen: F1, cooking, food photography and geopolitics [confirm].",
+  offScreen: "Off screen: anime, e-sports and geopolitics.",
   carousel: { label: "Outside work photos" },
 };
 
