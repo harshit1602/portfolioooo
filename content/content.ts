@@ -13,10 +13,10 @@ export type LensTag = {
 export type Field = { label: string; text: string };
 
 export const links = {
-  email: "",
-  linkedin: "",
+  email: "iuxerharshit@gmail.com",
+  linkedin: "https://www.linkedin.com/in/iuxerharshit",
   medium: "https://medium.com/@iuxerharshit",
-  sitesforux: "",
+  sitesforux: "https://sitesforux.com",
   cv: "/cv.pdf",
 };
 
@@ -226,7 +226,7 @@ export const cases = {
   quibble,
   sitesforux: {
     title: "SitesforUX: the product I run myself",
-    outcome: "Interest came from [X] countries.",
+    outcome: "Interest came from 7 countries.",
     role: "The product I run myself",
     tools: "Next.js, AI tools, a spreadsheet",
     preview: {
@@ -239,7 +239,7 @@ export const cases = {
       text: "Good design resources are scattered everywhere, and most lists are either too broad or nobody maintains them.",
     } satisfies Field,
     decisions: [
-      { label: "Decision 1", text: "Ship a small MVP and watch real people use it. Interest came from [X] countries." },
+      { label: "Decision 1", text: "Ship a small MVP and watch real people use it. Interest came from 7 countries." },
       {
         label: "Decision 2",
         text: "Rebuild from scratch on Next.js instead of patching, using AI tools while I made the product calls.",
@@ -281,7 +281,8 @@ export const experience = {
   nodes: [
     {
       title: "The hackathon design task",
-      when: "[date]",
+      note: "Co-organiser and designer",
+      when: "Sep 2021 to May 2024",
       lines: [
         "I was an engineering student when a hackathon design task showed me what I actually liked: deciding how a product works for the person using it.",
         "I spent about a year and a half teaching myself design.",
@@ -289,12 +290,12 @@ export const experience = {
     },
     {
       title: "Wooloka (Testwin and UMLA)",
-      when: "[dates]",
+      when: "Aug 2023 to Nov 2023",
       lines: ["I started working with startups from my 7th semester.", "I shipped apps at Wooloka (Testwin and UMLA)."],
     },
     {
       title: "Uniflik",
-      when: "[dates]",
+      when: "Dec 2023 to Jul 2024",
       lines: [
         "About 20 days to design a whole platform and hand it to developers.",
         "I introduced Figma auto layout to cut rework, handled the developer handoff, and ran pre-launch QA with the PM, logging bugs in Confluence.",
@@ -303,7 +304,7 @@ export const experience = {
     {
       title: "QuibbleAI",
       note: "Designer to product work",
-      when: "[dates]",
+      when: "Jan 2025 to Jun 2025",
       lines: [
         "I joined as a designer and kept picking up more: partner integrations, demos, the backlog, the plan to let clients configure their own agents.",
         "1 week from unfamiliar technical docs to a live demo for a CEO.",
