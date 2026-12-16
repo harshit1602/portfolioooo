@@ -5,7 +5,7 @@ import { SectionTitle } from "@/components/ui/SectionHead";
 export function Segments() {
   return (
     <section id={segments.id} aria-labelledby="segments-title" className="wrap py-[var(--section)]">
-      <SectionTitle num="07" lens={segments.lens} id="segments-title">
+      <SectionTitle num="06" note={segments.note} id="segments-title">
         {segments.heading}
       </SectionTitle>
 

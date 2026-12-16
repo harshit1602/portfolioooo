@@ -44,7 +44,7 @@ export function AgentPlatform() {
   const active = Math.min(step, SIDEBAR.length - 1);
 
   return (
-    <figure ref={ref} className="vis relative flex min-h-[320px] flex-col overflow-hidden p-0">
+    <figure ref={ref} className="vis on-paper relative flex min-h-[320px] flex-col overflow-hidden p-0">
       <figcaption className="label flex items-center gap-3 border-b border-line px-4 py-3 text-mute">
         <span className="flex gap-1.5" aria-hidden="true">
           <span className="size-2 border border-line" />

@@ -1,9 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
+import { proof } from "@/content/content";
 import { loadMotion, PLAY_ONCE, prefersReducedMotion } from "@/lib/motion";
 
-/** Each number wipes in and counts up from zero as its row scrolls into view. */
+/**
+ * Large screens: the scroll moves the numbers sideways (the section is tall and its content sticks, see
+ * .proof in globals.css). All sizes: each number wipes in and counts up from zero as it arrives.
+ */
 export function ProofMotion() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -11,27 +15,32 @@ export function ProofMotion() {
     let revert: (() => void) | undefined;
 
     loadMotion().then(({ gsap }) => {
-      if (cancelled) return;
-      const ctx = gsap.context(() => {
-        document.querySelectorAll<HTMLElement>("#proof .proof-row").forEach((row) => {
-          const figure = row.querySelector<HTMLElement>("[data-count]");
-          const line = row.querySelector<HTMLElement>("p");
-          if (!figure || !line) return;
-          const final = figure.dataset.count ?? "";
-          const target = parseInt(final, 10);
-          const suffix = final.replace(/^\d+/, "");
-          const counter = { v: 0 };
+      const section = document.getElementById(proof.id);
+      const track = section?.querySelector<HTMLElement>(".proof-track");
+      if (cancelled || !section || !track) return;
+      const rows = section.querySelectorAll<HTMLElement>(".proof-row");
 
-          /* Fix the width to the final number so counting never reflows the row. */
-          figure.style.display = "inline-block";
-          figure.style.minWidth = `${figure.offsetWidth}px`;
+      const countUp = (row: HTMLElement, trigger: ScrollTrigger.Vars) => {
+        const figure = row.querySelector<HTMLElement>("[data-count]");
+        const line = row.querySelector<HTMLElement>(".proof-line");
+        if (!figure || !line) return;
+        const final = figure.dataset.count ?? "";
+        const target = parseInt(final, 10);
+        const suffix = final.replace(/^\d+/, "");
+        const counter = { v: 0 };
 
-          const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 88%", toggleActions: PLAY_ONCE } });
-          tl.fromTo(
+        /* Fix the width to the final number so counting never reflows the row. */
+        figure.style.minWidth = "";
+        figure.style.minWidth = `${figure.offsetWidth}px`;
+
+        gsap
+          .timeline({ scrollTrigger: { trigger: row, toggleActions: PLAY_ONCE, ...trigger } })
+          .fromTo(
             line,
             { clipPath: "inset(0 100% 0 0)" },
             { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "expo.out" },
-          ).fromTo(
+          )
+          .fromTo(
             counter,
             { v: 0 },
             {
@@ -44,9 +53,31 @@ export function ProofMotion() {
             },
             0,
           );
-        });
+      };
+
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        const sideways = gsap.fromTo(
+          track,
+          { x: 0 },
+          {
+            x: () => window.innerWidth - track.scrollWidth,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+        rows.forEach((row, i) =>
+          countUp(row, i === 0 ? { trigger: section, start: "top 60%" } : { containerAnimation: sideways, start: "left 82%" }),
+        );
       });
-      revert = () => ctx.revert();
+      mm.add("(max-width: 1023.98px)", () => rows.forEach((row) => countUp(row, { start: "top 88%" })));
+      revert = () => mm.revert();
     });
 
     return () => {

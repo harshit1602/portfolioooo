@@ -6,7 +6,7 @@ Checked on 9 December 2026 against section 8 (anti-generic rules) and section 9 
 
 | Rule | Result | How it was checked |
 | --- | --- | --- |
-| No purple or blue gradients | Pass | The only gradient is the ink fade on the Outside work photos, ink to transparent. Colours are ink, paper, signal, mute, and rust (hero intro only). |
+| No purple or blue gradients | Pass | The only gradients are the ink fade on the Outside work photos and the dots of the background grid. Colours are ink, paper, signal, mute, and rust (the design-file marks in the hero intro and the Uniflik scene). |
 | No glow | Pass | No `box-shadow` or `drop-shadow`. The only `text-shadow` draws the 1px outline on the marquee and the case numbers. |
 | No glassmorphism | Pass | No `backdrop-filter` or blur. Every surface is a flat colour. |
 | No identical rounded card grids | Pass | Radius is 4px at most. Sections alternate rows, quadrants, a timeline, a map, stacked panels and a specimen. |
@@ -25,16 +25,17 @@ Motion by section:
 | Section | Motion |
 | --- | --- |
 | Hero | Letters scatter then snap once the display font has loaded (at most 1.5 s), a cursor clicks the pill, and the letters loosen near the pointer. The section builds itself like a shared design file: twelve agent cursors fly in and huddle, drag guides along the layout, drag labelled frames with live sizes over the name, portrait, intro and buttons, type the name, scan in the portrait and drop in the intro and buttons, then leave while the status pill counts layers and settles on "Open to". About 4.5 s, using the browser's own animation API (no library). Skipped with reduced motion, where everything shows at once; if the script never runs, the hero shows after 8 s. The cursor tags then drift slowly. |
-| Proof | Each number wipes in and counts up. |
-| Case files | Panels stack and scale; titles rise out of a mask; each visual runs while on screen (booking steps, an agent workflow assembling, a scrolling site, twenty days filling). |
+| Proof | On large screens the section holds still and the scroll moves the numbers sideways, each nearly as tall as the screen. On phones, and with reduced motion, they are rows. Each number wipes in and counts up. |
+| Case files | Panels stack and scale; titles rise out of a mask; each visual runs while on screen (an agent workflow assembling, a scrolling site, a design file going from loose parts to handoff). The booking is a phone call the visitor picks up: the agent's lines are short clips that play only after that click, and the wave follows their volume. |
 | Experience | The line draws itself and each stop lights up. |
 | Outside work | An endless row of photo cards that pauses on hover or focus. Hovering a card spreads the fade over it and brings in its line of text. With reduced motion the row stands still and scrolls sideways. |
-| Read my thoughts | None, apart from a hover border on each post. |
-| What you actually get | None. A static bento grid; tile borders brighten on hover. |
-| Not for everyone | None, apart from a hover mark. |
+| What I write about | None, apart from a hover border on each post. |
+| Working with me | None. A static bento grid; tile borders brighten on hover. |
+| Sound familiar? | None, apart from a hover mark. |
 | Positioning | The dot travels along a curve. |
 | Scan | Hover only. |
-| Story | None. |
+| Story | The pull quote lights up word by word with the scroll. |
+| Whole page | One line (the thread, `components/canvas`) draws itself behind the content with the scroll: a tangle at the case files heading, fewer loops at each section, then an arrow at the closing button. The background is a dot grid that lights up around the pointer. With reduced motion the line is simply there and the dots stay still. |
 | Closing | The headline wipes up. |
 
 With reduced motion, everything shows in its final state.
@@ -50,7 +51,7 @@ With reduced motion, everything shows in its final state.
 | Lighthouse mobile: performance 90+ | Borderline at 89, 90 and 90 over three local runs (Lighthouse simulated mobile). Largest paint is about 2.9 s, blocking time about 200 ms, layout shift under 0.01. Re-check with PageSpeed Insights once the site is on Vercel. |
 | Lighthouse mobile: accessibility 100, SEO 100 | Pass. Accessibility is 100, best practices 100 and SEO 100 on `/` and on `/report`. |
 | Responsive at 390, 768 and 1440 | Pass. There is no sideways scroll at any of the three widths. Below 1024px the case panels stop pinning and use simple reveals. |
-| One h1, heading order, focus states, AA contrast | Pass. There is one h1 per page and h2 then h3 within sections. Focus rings are signal green (ink on paper). The idea panel, the lens toggle and the Outside work cards (Tab focuses each card, which pauses the row and shows its text) work from the keyboard. |
+| One h1, heading order, focus states, AA contrast | Pass. There is one h1 per page and h2 then h3 within sections. Focus rings are signal green (ink on paper). The idea panel, the marketing class pins (Escape closes a note) and the Outside work cards (Tab focuses each card, which pauses the row and shows its text) work from the keyboard. |
 | SEO | Pass. The title and meta description come from the doc, plus Open Graph and Twitter tags, a generated OG image, `sitemap.xml`, `robots.txt` and JSON-LD for a Person. |
 | No console errors | Pass at every width, with motion on and off. |
 | Plain English commits, no emoji | Not done yet. There are no commits, because git is not set up in this folder. |

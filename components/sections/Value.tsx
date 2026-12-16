@@ -9,7 +9,7 @@ export function Value() {
   const { labels, rows } = value;
   return (
     <section id={value.id} aria-labelledby="value-title" className="wrap py-[var(--section)]">
-      <SectionTitle num="06" lens={value.lens} id="value-title">
+      <SectionTitle num="07" note={value.note} id="value-title">
         {value.heading}
       </SectionTitle>
 

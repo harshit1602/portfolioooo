@@ -29,12 +29,11 @@ export const viewport: Viewport = {
   themeColor: "#0c0c0d",
 };
 
-/* Runs before paint so the lens state and JS only styles never flash. ?lens=1 lets a reader share a link with the lens on.
-   It also holds the hero intro (hero-wait) until the display and serif fonts have loaded, at most 1.5s,
+/* Runs before paint so JS only styles never flash. It also holds the hero intro (hero-wait) until the display and serif fonts have loaded, at most 1.5s,
    so the letters and the big name never show in a fallback font and then jump when the real one arrives.
    With motion allowed it also sets hero-build, which keeps the hero's parts hidden for the cursor build
    (components/hero/HeroBuild.tsx); if that never runs, they show after 8s anyway. */
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var q=new URLSearchParams(location.search).get('lens');var s=q!==null?(q==='0'?'off':'on'):localStorage.getItem('lens');if(s==='on')d.setAttribute('data-lens','on')}catch(e){}
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');
 try{if(!document.fonts||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('hero-wait','hero-build');window.__heroBuild=setTimeout(function(){d.classList.remove('hero-build')},8000);var go=function(){d.classList.remove('hero-wait')};setTimeout(go,1500);var load=function(){var cs=getComputedStyle(d),f=cs.getPropertyValue('--nf-display'),s=cs.getPropertyValue('--nf-serif');if(!f)return go();Promise.all([document.fonts.load('700 64px '+f),s?document.fonts.load('400 64px '+s):0]).then(go,go)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load()}catch(e){d.classList.remove('hero-wait','hero-build')}})()`;
 
 const personJsonLd = {

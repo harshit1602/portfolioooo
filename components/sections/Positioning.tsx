@@ -24,7 +24,7 @@ export function Positioning() {
     <section id={map.id} aria-labelledby="map-title" className="wrap py-[var(--section)]">
       <div className="grid-12 gap-y-12">
         <div className="col-span-12 lg:col-span-5">
-          <SectionTitle num="08" lens={map.lens} id="map-title">
+          <SectionTitle num="08" note={map.note} id="map-title">
             {map.heading}
           </SectionTitle>
           <p className="mt-8 max-w-[26em] text-[clamp(1.125rem,1.5vw,1.3rem)] leading-[1.5]">{map.caption}</p>

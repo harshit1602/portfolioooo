@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function ReportPage() {
-  const [concept, section, tag] = report.columns;
+  const [concept, section, how] = report.columns;
 
   return (
     <main className="wrap py-10 md:py-16">
@@ -50,25 +50,22 @@ export default function ReportPage() {
                 {section}
               </th>
               <th scope="col" className="label py-3 text-mute">
-                {tag}
+                {how}
               </th>
             </tr>
           </thead>
           <tbody>
             {report.rows.map((r) => (
-              <tr key={r.concept} className="border-b border-line align-baseline">
+              <tr key={r.id} className="border-b border-line align-baseline">
                 <th scope="row" className="py-4 pr-6 font-display text-xl font-semibold">
-                  {r.concept}
+                  {r.note.concept}
                 </th>
                 <td className="py-4 pr-6">
                   <Link href={`/#${r.id}`} className="link">
                     {r.section}
                   </Link>
                 </td>
-                <td className="py-4 text-[0.95rem] text-mute">
-                  <strong className="font-semibold text-fg">{r.lens.concept}</strong>
-                  {r.lens.rest}
-                </td>
+                <td className="max-w-[44em] py-4 text-[0.95rem] text-mute">{r.note.how}</td>
               </tr>
             ))}
           </tbody>
@@ -76,7 +73,7 @@ export default function ReportPage() {
       </div>
 
       <p className="mt-12">
-        <Link href="/?lens=1" className="btn btn-line">
+        <Link href="/" className="btn btn-line">
           {report.back}
         </Link>
       </p>

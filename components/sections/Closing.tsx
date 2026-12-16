@@ -19,7 +19,7 @@ export function Closing() {
   const { buttons } = closing;
   return (
     <section id={closing.id} aria-labelledby="closing-title" className="wrap pt-[var(--section)] pb-16 md:pb-24">
-      <SectionHead num="11" lens={closing.lens} />
+      <SectionHead num="11" note={closing.note} />
       <h2
         id="closing-title"
         className="closing-title mt-8 font-display text-[clamp(3.5rem,10.5vw,10rem)] leading-[0.94] font-extrabold tracking-[-0.045em]"

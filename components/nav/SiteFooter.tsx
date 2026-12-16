@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { report, site } from "@/content/content";
 
-/** The page title and description from the doc's SEO section, plus the way to the lens report. */
+/** The page title and description from the doc's SEO section, plus the way to the marketing class report. */
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">

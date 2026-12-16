@@ -1,81 +1,69 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cases, links } from "@/content/content";
 import { useInView } from "@/lib/useInView";
-import { TodoChip } from "@/components/ui/TodoChip";
 
-const { preview, liveLink } = cases.sitesforux;
-const linkLabel = liveLink.slice(1, -1);
-/* Varied heights so the placeholder reads as a feed of resources, not a grid of identical cards. */
-const tiles = [64, 96, 48, 80, 112, 56, 72, 88];
+const { title, preview } = cases.sitesforux;
+const url = links.sitesforux;
 
-function PlaceholderPage() {
+/**
+ * The live SitesforUX in a browser window, filling the height it is given. The page keeps scrolling
+ * over it until the visitor clicks to browse, and takes over again once they leave.
+ */
+export function BrowserFrame({ className = "" }: { className?: string }) {
+  const view = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const inView = useInView(view, 0.1);
+  const [browsing, setBrowsing] = useState(false);
+
+  useEffect(() => {
+    if (!inView) setBrowsing(false);
+  }, [inView]);
+
+  const browse = () => {
+    setBrowsing(true);
+    frame.current?.focus({ preventScroll: true });
+  };
+
   return (
-    <div className="px-5 py-6">
-      <p className="font-display text-2xl font-bold tracking-[-0.02em]">{preview.name}</p>
-      <p className="label mt-3 flex flex-wrap gap-x-4 gap-y-1 text-mute">
-        {preview.categories.map((c) => (
-          <span key={c}>{c}</span>
-        ))}
-      </p>
-      <div className="mt-5 columns-2 gap-3">
-        {tiles.map((h, i) => (
-          <span key={i} className="mb-3 block border border-line" style={{ height: h }} />
-        ))}
+    <div className={`vis flex flex-col overflow-hidden p-0 ${className}`}>
+      <div className="on-paper flex items-center gap-3 py-2 pr-2 pl-4">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="size-2 border border-fg" />
+          <span className="size-2 border border-fg" />
+          <span className="size-2 border border-fg" />
+        </span>
+        <span className="label flex-1 truncate px-2 text-mute">{url.replace(/^https?:\/\//, "")}</span>
+        <a href={url} target="_blank" rel="noreferrer" className="btn btn-line btn-sm" data-cursor="visit">
+          {preview.link}
+          <span aria-hidden="true">&nbsp;↗</span>
+        </a>
+      </div>
+
+      <div
+        ref={view}
+        className="relative h-[440px] md:h-[560px] lg:h-auto lg:min-h-[380px] lg:flex-1"
+        onPointerLeave={(e) => e.pointerType === "mouse" && setBrowsing(false)}
+      >
+        {/* Sits behind the site, which covers it once it has loaded */}
+        <p className="label absolute inset-0 grid place-items-center text-mute" aria-hidden="true">
+          {preview.loading}
+        </p>
+        <iframe
+          ref={frame}
+          src={url}
+          title={`${title} live preview`}
+          loading="lazy"
+          tabIndex={browsing ? 0 : -1}
+          className="absolute inset-0 size-full"
+        />
+        {!browsing && (
+          <button type="button" onClick={browse} data-cursor="open" className="absolute inset-0 flex items-end p-4 md:justify-center md:pb-5">
+            <span className="rounded-full bg-signal px-3.5 py-2.5 whitespace-nowrap text-sm font-medium text-ink">{preview.browse}</span>
+          </button>
+        )}
       </div>
     </div>
-  );
-}
-
-/** A browser frame: a live preview once the SitesforUX URL is set, a slowly scrolling placeholder until then. */
-export function BrowserFrame() {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, 0.3);
-  const url = links.sitesforux;
-
-  return (
-    <figure ref={ref}>
-      <div className="vis overflow-hidden p-0">
-        <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-          <span className="flex gap-1.5" aria-hidden="true">
-            <span className="size-2 border border-line" />
-            <span className="size-2 border border-line" />
-            <span className="size-2 border border-line" />
-          </span>
-          <span className="label flex-1 truncate border border-line px-3 py-1.5 text-mute">
-            {url ? url.replace(/^https?:\/\//, "") : preview.name.toLowerCase()}
-          </span>
-        </div>
-        {url ? (
-          <iframe
-            src={url}
-            title={`${preview.name} live preview`}
-            loading="lazy"
-            className="h-[340px] w-full bg-paper"
-          />
-        ) : (
-          <div className="browser-view relative h-[300px] overflow-hidden lg:h-[340px]" data-run={inView || undefined}>
-            <div className="browser-page" aria-hidden="true">
-              <PlaceholderPage />
-              <PlaceholderPage />
-            </div>
-            <span className="absolute right-4 bottom-4 bg-bg px-2 py-1 text-mute">
-              <TodoChip>{preview.placeholder}</TodoChip>
-            </span>
-          </div>
-        )}
-      </div>
-      <figcaption className="mt-4">
-        {url ? (
-          <a href={url} target="_blank" rel="noreferrer" className="btn btn-line btn-sm" data-cursor="visit">
-            {linkLabel}
-            <span aria-hidden="true">&nbsp;↗</span>
-          </a>
-        ) : (
-          <TodoChip>{linkLabel}</TodoChip>
-        )}
-      </figcaption>
-    </figure>
   );
 }

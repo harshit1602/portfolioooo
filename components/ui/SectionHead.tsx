@@ -1,12 +1,12 @@
-import type { LensTag as LensTagData } from "@/content/content";
-import { LensTag } from "./LensTag";
+import type { ClassNote } from "@/content/content";
+import { ClassPin } from "./ClassPin";
 
-type Props = { num: string; label?: string; lens?: LensTagData; id?: string };
+type Props = { num: string; label?: string; note?: ClassNote; id?: string };
 
-/** Mono section number and label, with the lens tag beside them when the lens is on. */
-export function SectionHead({ num, label, lens, id }: Props) {
+/** Mono section number and label, with the section's marketing class pin at the other end of the row. */
+export function SectionHead({ num, label, note, id }: Props) {
   return (
-    <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-10">
+    <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-10">
       <p className="label flex gap-4 whitespace-nowrap">
         <span className="text-signal">{num}</span>
         {label && (
@@ -15,18 +15,18 @@ export function SectionHead({ num, label, lens, id }: Props) {
           </span>
         )}
       </p>
-      {lens && <LensTag tag={lens} className="max-w-[34rem]" />}
+      {note && <ClassPin note={note} />}
     </div>
   );
 }
 
-type TitleProps = { num: string; lens?: LensTagData; id: string; children: React.ReactNode };
+type TitleProps = { num: string; note?: ClassNote; id: string; children: React.ReactNode };
 
-/** Section number and lens tag, then the doc's heading set large. */
-export function SectionTitle({ num, lens, id, children }: TitleProps) {
+/** Section number and class pin, then the heading set large. */
+export function SectionTitle({ num, note, id, children }: TitleProps) {
   return (
     <>
-      <SectionHead num={num} lens={lens} />
+      <SectionHead num={num} note={note} />
       <h2 id={id} className="mt-6 max-w-[14em] font-display text-section font-extrabold">
         {children}
       </h2>

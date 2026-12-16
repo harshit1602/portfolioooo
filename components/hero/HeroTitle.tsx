@@ -16,7 +16,7 @@ const MESSY = new Set(["messy", "idea."]);
 function words(): Word[][] {
   const rough = hero.headline.rough.split(" ").map((text) => ({ text, messy: MESSY.has(text) }));
   const resolved = hero.headline.resolved.split(" ");
-  const lateFrom = resolved.length - 4; // "something you can click." lands last
+  const lateFrom = resolved.length - 2; // "a product." lands last
   const line2 = resolved.map((text, i) => ({ text, late: i >= lateFrom, pill: i === resolved.length - 1 }));
   return [rough, line2];
 }

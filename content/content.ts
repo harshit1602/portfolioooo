@@ -1,14 +1,12 @@
 /*
-  Every word on the site lives here, copied verbatim from content.md.
+  Every word on the site lives here. The facts come from content.md, retold as a story: each part
+  starts with a mess, shows the call I made, and leads into the next. Keep claims to those facts.
   Anything in [square brackets] renders as a TODO chip until you replace it.
   Leave a link as "" to show a TODO chip in its place.
 */
 
-export type LensTag = {
-  /** Shown in bold. concept + rest must read as the original lens line. */
-  concept: string;
-  rest: string;
-};
+/** A marketing class concept and how its section uses it. Shown by the section's pin and on /report. */
+export type ClassNote = { concept: string; how: string };
 
 export type Field = { label: string; text: string };
 
@@ -31,7 +29,7 @@ export const site = {
   handleMeaning: "UI, UX, er (the one who designs) and Harshit",
   title: "Harshit Goyal (iuxerharshit) | I build products",
   description:
-    "MBA student at IMT Ghaziabad who designs, builds and demos products. Open to UAE summer internships in product and digital roles.",
+    "I take messy ideas and turn them into products. PGDM student at IMT Ghaziabad, open to summer internships in product, platform and digital roles.",
   /** Set NEXT_PUBLIC_SITE_URL in Vercel once the domain is final. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://harshitgoyal.vercel.app",
 };
@@ -40,20 +38,28 @@ export const hero = {
   id: "top",
   headline: {
     rough: "Give me a messy idea.",
-    resolved: "I’ll give you something you can click.",
+    resolved: "I’ll turn it into a product.",
   },
   /** The small line above the headline. The sub below no longer repeats "I’m Harshit". */
   greeting: "Hi, I’m Harshit",
   /** Set huge behind the portrait. Decorative: the h1 is the headline. */
   name: "Harshit",
-  sub: "I scope it, design it, build it and demo it. Three startups, one CEO demo and a product of my own so far. Now at IMT Ghaziabad adding the business side, and looking for a UAE summer internship in product, platform or digital roles.",
+  sub: "I scope, design, build and ship. I’ve worked with three startups. Now at IMT Ghaziabad, looking for a summer internship in product, platform or digital.",
   /**
    * The portrait in front of the name: a PNG with the background removed, trimmed to the person, so
    * the name shows around you. For a normal photo instead, set cutout to false and its edges fade.
+   * hoverSrc fades in on hover. It is cropped so the face lines up with src: same height, with room
+   * for the wider shoulders at each side (see .hero-photo-alt). Set it to "" for no hover.
    */
-  photo: { src: "/harshit-cutout.png", alt: "Harshit Goyal", cutout: true, placeholder: "Your photo" },
+  photo: {
+    src: "/harshit-cutout.png",
+    hoverSrc: "/harshit-blazer.webp",
+    alt: "Harshit Goyal",
+    cutout: true,
+    placeholder: "Your photo",
+  },
   /** Multiplayer-style cursor tags floating around the portrait: the four verbs of the sub line. */
-  cursors: ["Scope it", "Design it", "Build it", "Demo it"],
+  cursors: ["Scope it", "Design it", "Build it", "Ship it"],
   /**
    * The intro builds the hero like a shared design file: agent cursors, named after their job, join,
    * drag guides and frames over the layout and put each part in place. The pill counts them.
@@ -72,21 +78,21 @@ export const hero = {
   secondaryCta: "See what I’ve built",
   status: [
     { label: "Now", text: "PGDM, IMT Ghaziabad (2026 to 2028)." },
-    { label: "Open to", text: "Summer 2027, UAE." },
+    { label: "Open to", text: "Summer internship 2027." },
   ] satisfies Field[],
   /** Competency titles for the marquee, from the brief. */
   marquee: [
-    "Messy in, clickable out",
+    "Start messy, end useful",
     "Core first, edges later",
     "Fluent in both rooms",
     "One person, whole build",
     "Fewer steps for the user",
     "Show, don’t pitch",
   ],
-  lens: {
-    concept: "Positioning statement and value proposition.",
-    rest: " One sentence says who you are, what you do and what the visitor gets.",
-  } satisfies LensTag,
+  note: {
+    concept: "Positioning",
+    how: "One sentence says who I am, what I do and what you get. Everything below it has to back that up.",
+  } satisfies ClassNote,
 };
 
 export const idea = {
@@ -98,36 +104,36 @@ export const idea = {
 
 export const segments = {
   id: "for-you",
-  heading: "Not for everyone, on purpose",
+  heading: "Sound familiar?",
   /** Margin labels are from the brief; each matches the segment beside it. */
   items: [
     {
       label: "For recruiters",
-      lead: "You’re hiring for product, platform or digital roles in the UAE.",
-      body: "You’ve got a stack of CVs that all say “passionate” and “results driven”. This one comes with a working hotel booking agent, a product I run myself, and a story about a CEO demo.",
+      lead: "You’re hiring for product, platform or digital roles.",
+      body: "You’ve got a stack of CVs that all say “passionate”. This one comes with a hotel booking agent that worked, a site you can use right now, and a story about a CEO demo.",
       /** Rendered as a link to the case files, right after the body. */
-      link: "Start with the case studies.",
+      link: "Start with the case files.",
     },
     {
       label: "For founders",
-      lead: "You’re a founder with a half-formed idea.",
-      body: "Give me the idea and I’ll hand back a flow, then a clickable prototype, before the meeting about the meeting.",
+      lead: "You’ve got half an idea and it won’t leave you alone.",
+      body: "Tell it to me badly, that’s fine. I’ll help you find the part worth building first, then build it.",
     },
     {
       label: "For teams",
-      lead: "You’re a team with a deadline and tech nobody’s touched.",
+      lead: "There’s a deadline, and tech nobody’s touched.",
       body: "I once got an API I’d never seen and one week. I know how that week goes.",
     },
   ],
-  lens: {
-    concept: "Segmentation, targeting and personas.",
-    rest: " Each card is a segment with its own problem and offer.",
-  } satisfies LensTag,
+  note: {
+    concept: "Segmentation",
+    how: "Not everyone wants the same thing from me. So I split visitors into three segments, and each one gets its own problem and its own offer.",
+  } satisfies ClassNote,
 };
 
 export const value = {
   id: "what-you-get",
-  heading: "What you actually get",
+  heading: "Working with me",
   labels: { does: "What I do", means: "What it means for you" },
   /** Each tile: what I do (the feature), then what it means for you (the benefit). */
   rows: [
@@ -139,82 +145,114 @@ export const value = {
     },
     { does: "I set things up so users do less", means: "Fewer steps, fewer people dropping off" },
   ],
-  lens: {
-    concept: "Features versus benefits.",
-    rest: " The small line in each tile is what I do, the big one is why anyone should care.",
-  } satisfies LensTag,
+  note: {
+    concept: "Features vs benefits",
+    how: "The small line in each tile is the feature, what I do. The big line is the benefit, why you should care.",
+  } satisfies ClassNote,
 };
 
 export const proof = {
   id: "proof",
-  heading: "Proof",
+  heading: "Spoilers first",
+  /** Closes the section and opens the case files. */
+  next: "That’s how it ends. Here’s how it started.",
   items: [
-    { before: "", figure: "1", after: "week", caption: "from unfamiliar technical docs to a live demo for a CEO" },
+    { before: "", figure: "1", after: "week", caption: "from unfamiliar docs to a live demo for a CEO" },
     { before: "About", figure: "20", after: "days", caption: "to design a whole platform and hand it to developers" },
-    { before: "", figure: "120+", after: "", caption: "people at the first offline UX session at my college" },
-    { before: "", figure: "10+", after: "", caption: "workshops run for students" },
-    { before: "", figure: "3", after: "", caption: "startups, plus a product of my own" },
+    { before: "", figure: "120+", after: "", caption: "people at my college’s first offline UX session" },
+    { before: "", figure: "10+", after: "", caption: "workshops hosted for students" },
+    { before: "", figure: "3", after: "", caption: "startups I’ve worked with" },
   ],
-  lens: {
-    concept: "Reasons to believe and social proof.",
-    rest: " Every claim has a number next to it.",
-  } satisfies LensTag,
+  note: {
+    concept: "Reasons to believe",
+    how: "A promise needs evidence. So right after the headline, every claim comes with a number next to it.",
+  } satisfies ClassNote,
 };
 
 /**
- * One case file panel. The outcome is a pull quote lifted from the case's own copy,
- * and role and tools only use words that appear in the doc.
+ * One case file panel, kept to a single screen: the name, the result, then a sentence or two.
+ * The full stories are in content.md, ready for the separate case pages.
  */
-export type CaseMeta = { title: string; outcome: string; role: string; tools?: string };
+export type CaseMeta = { title: string; outcome: string; body: string; role: string; tools?: string };
 
 /** The QuibbleAI case: one panel, split into the integration week and the platform design. */
 const quibble = {
   title: "QuibbleAI",
-  intro:
-    "I joined as a designer and kept picking up more: partner integrations, demos, the backlog, the plan to let clients configure their own agents.",
   role: "Designer to product work",
   hotel: {
-    title: "The week with the hotel API",
-    outcome: "The agent completed bookings from start to finish and the demo went through.",
+    title: "One week, and a CEO watching",
     role: "Partner integrations and demos",
-    flow: {
-      label: "Illustration of the booking flow",
-      steps: ["Dates", "Guests", "Room", "Details", "Confirm"],
-      week: "One week",
+    outcome: "The voice agent completed hotel bookings from start to finish, and the demo went through.",
+    body: "The docs were in a format I’d never used. So the plan was simple: one flawless booking first, the rare cases later.",
+    /**
+     * The call visitors can take. An illustration: the script is written here, not recorded from the
+     * product. `say` is what the visitor says and `value` fills the step. The agent's lines are clips in
+     * public/voice, made with the open voice model Kokoro (af_heart). Change a line and its clip together.
+     */
+    call: {
+      label: "Illustration of a booking call",
+      ringing: "Incoming call",
+      intro: "Pick up. You’re the guest.",
+      pickUp: "Pick up the call",
+      agent: "Agent",
+      you: "You",
+      yourTurn: "Your turn, say",
+      ended: "Call ended",
+      hangUp: "Hang up",
+      callAgain: "Call again",
+      soundOn: "Sound on",
+      soundOff: "Sound off",
+      turns: [
+        {
+          step: "Dates",
+          ask: { text: "Hi, thanks for calling. When would you like to stay?", clip: "/voice/dates.aac" },
+          replies: [
+            { say: "This Friday", value: "Friday" },
+            { say: "Next Monday", value: "Monday" },
+          ],
+        },
+        {
+          step: "Guests",
+          ask: { text: "Lovely. How many of you?", clip: "/voice/guests.aac" },
+          replies: [
+            { say: "Just me", value: "One" },
+            { say: "Two of us", value: "Two" },
+          ],
+        },
+        {
+          step: "Room",
+          ask: { text: "I have a double or a suite. Which one?", clip: "/voice/room.aac" },
+          replies: [
+            { say: "The double", value: "Double" },
+            { say: "The suite", value: "Suite" },
+          ],
+        },
+        {
+          step: "Details",
+          ask: { text: "And what name shall I put it under?", clip: "/voice/details.aac" },
+          replies: [
+            { say: "Harshit", value: "Harshit" },
+            { say: "The CEO", value: "The CEO" },
+          ],
+        },
+        {
+          step: "Confirm",
+          ask: { text: "Perfect, that’s everything I need. Shall I book it?", clip: "/voice/confirm.aac" },
+          replies: [
+            { say: "Yes, book it", value: "Booked" },
+            { say: "Wait, start again", value: "", again: true },
+          ],
+        },
+      ],
+      goodbye: { text: "You’re booked. Enjoy your stay.", clip: "/voice/goodbye.aac" },
+      outro: "One booking, start to finish.",
     },
-    fields: [
-      {
-        label: "Brief",
-        text: "Build a voice agent that can book hotel rooms using Hotelogix’s system. One week. The CEO watches the demo.",
-      },
-      {
-        label: "Catch",
-        text: "The documentation was in a format I’d never used, and I had little backend experience.",
-      },
-      {
-        label: "What I did",
-        text: "I broke it down, mapped the whole booking from first question to confirmation, and walked the backend developer through the logic. Then I made sure the AI developer could plug it all in, and set up the hotel on our platform.",
-      },
-      { label: "The call", text: "Make the core booking flawless and leave the rare cases for later." },
-      {
-        label: "The script had three jobs",
-        text: "collect every detail, sound like a person, and keep calls short enough to control cost.",
-      },
-      {
-        label: "Result",
-        text: "The agent completed bookings from start to finish and the demo went through. This partner was a possible door into Southeast Asia and Europe.",
-      },
-    ] satisfies Field[],
   },
   platform: {
-    title: "A new platform for building AI voice agents",
-    role: "Designer",
-    lead: "This wasn’t a redesign. I designed a new platform from the ground up for creating AI voice agents.",
-    steps: [
-      { label: "Research", text: "I studied how rival voice AI platforms handle navigation and workflows." },
-      { label: "Design", text: "I designed it screen by screen." },
-      { label: "Review", text: "I checked every round with the founders." },
-    ] satisfies Field[],
+    title: "The blank page",
+    role: "Platform design",
+    outcome: "A new platform for AI voice agents, from the ground up.",
+    body: "There was no old version to fix. I studied the rivals, drew it screen by screen and took every round back to the founders.",
     frame: { label: "Illustration of the platform", name: "QuibbleAI" },
     screenshots: "[2 or 3 screenshots, if allowed]",
   },
@@ -222,104 +260,83 @@ const quibble = {
 
 export const cases = {
   id: "case-files",
-  heading: "Case files",
+  label: "Case files",
+  heading: "It always starts messy.",
+  fields: { role: "My part", tools: "Tools" },
   quibble,
   sitesforux: {
-    title: "SitesforUX: the product I run myself",
+    title: "SitesforUX",
     outcome: "Interest came from 7 countries.",
-    role: "The product I run myself",
+    body: "Good design resources were everywhere, but nobody kept them in order. So I did.",
+    role: "All of it",
     tools: "Next.js, AI tools, a spreadsheet",
-    preview: {
-      name: "SitesforUX",
-      categories: ["Assets", "Inspiration", "Resources", "Tools"],
-      placeholder: "Preview until the live link is added",
-    },
-    insight: {
-      label: "Insight",
-      text: "Good design resources are scattered everywhere, and most lists are either too broad or nobody maintains them.",
-    } satisfies Field,
-    decisions: [
-      { label: "Decision 1", text: "Ship a small MVP and watch real people use it. Interest came from 7 countries." },
-      {
-        label: "Decision 2",
-        text: "Rebuild from scratch on Next.js instead of patching, using AI tools while I made the product calls.",
-      },
-      { label: "Decision 3", text: "Run the content from a spreadsheet, so updates take minutes with no developer." },
-      {
-        label: "Decision 4",
-        text: "Organise it as Assets, Inspiration, Resources and Tools, because that’s how designers search.",
-      },
-    ] satisfies Field[],
-    liveLink: "[Live link]",
+    /** The live site is links.sitesforux. */
+    preview: { link: "Live link", browse: "Browse it here", loading: "Loading the live site" },
   },
   uniflik: {
-    title: "Uniflik: a whole platform in about 20 days",
-    outcome: "We tested them and made more of the winners to bring down customer acquisition cost.",
-    role: "Designer",
+    title: "Uniflik",
+    outcome: "Designed and handed to developers in about 20 days.",
+    body: "I cut rework with auto layout, ran the handoff and tested before launch.",
+    role: "Design, handoff and QA",
     tools: "Figma, Confluence",
-    strip: {
-      label: "Illustration of about 20 days",
+    /** The Figma scene. The stages are the doc's, in its order; the screens are blank on purpose. */
+    canvas: {
+      label: "Illustration of about 20 days in Figma",
       days: 20,
-      beats: ["Daily stand-up", "Auto layout", "Handoff", "QA", "Creatives"],
+      stages: ["Mid-fidelity", "Auto layout", "Production-ready", "Handoff and QA"],
+      you: "Harshit",
+      dev: "Developer",
+      ready: "Ready for dev",
+      panels: {
+        layers: "Layers",
+        screen: "Screen",
+        parts: ["Title", "Image", "Card", "Card", "Row", "Button"],
+        layout: "Auto layout",
+        gap: "Gap",
+        fill: "Fill",
+      },
     },
-    body: "Mid-fidelity designs to production-ready, with a stand-up every morning with the founders and developers. I introduced Figma auto layout to cut rework, handled the developer handoff, and ran pre-launch QA with the PM, logging bugs in Confluence. I researched loan and credit card options across banks and NBFCs for the study abroad content, and designed ad creatives with the CEO. We tested them and made more of the winners to bring down customer acquisition cost. I also cut Instagram reels from the company podcast.",
   },
-  lens: {
-    concept: "Case-based storytelling",
-    rest: ", the product life cycle (MVP to relaunch), and customer insight.",
-  } satisfies LensTag,
+  note: {
+    concept: "Storytelling",
+    how: "Every case goes from the mess to the result, because people remember stories and skim lists. SitesforUX also shows a product life cycle, from first version to relaunch.",
+  } satisfies ClassNote,
 };
 
-/**
- * The timeline is built from the Story and case copy, trimmed to sentences that stand alone.
- * Dates are not in the doc yet, so they show as TODO chips.
- */
+/** The timeline, one or two lines per stop. The Story section has the longer version. */
 export const experience = {
   id: "experience",
-  heading: "Experience",
-  statement: "Three startups, one CEO demo and a product of my own so far.",
+  heading: "How I got here",
+  statement: "None of this was the plan.",
   nodes: [
     {
-      title: "The hackathon design task",
+      title: "Hack the League hackathon",
       note: "Co-organiser and designer",
       when: "Sep 2021 to May 2024",
-      lines: [
-        "I was an engineering student when a hackathon design task showed me what I actually liked: deciding how a product works for the person using it.",
-        "I spent about a year and a half teaching myself design.",
-      ],
+      text: "For 2 seasons I co-organised it and designed for it. The design part just clicked, and I knew I wanted to be a product designer.",
     },
     {
       title: "Wooloka (Testwin and UMLA)",
       when: "Aug 2023 to Nov 2023",
-      lines: ["I started working with startups from my 7th semester.", "I shipped apps at Wooloka (Testwin and UMLA)."],
+      text: "I spent about a year and a half teaching myself. By my 7th semester it wasn’t practice anymore. I was at a startup, shipping apps.",
     },
     {
       title: "Uniflik",
       when: "Dec 2023 to Jul 2024",
-      lines: [
-        "About 20 days to design a whole platform and hand it to developers.",
-        "I introduced Figma auto layout to cut rework, handled the developer handoff, and ran pre-launch QA with the PM, logging bugs in Confluence.",
-      ],
+      text: "Then I got the whole thing to design. About 20 days, one platform, and a stand-up every morning.",
     },
     {
       title: "QuibbleAI",
-      note: "Designer to product work",
       when: "Jan 2025 to Jun 2025",
-      lines: [
-        "I joined as a designer and kept picking up more: partner integrations, demos, the backlog, the plan to let clients configure their own agents.",
-        "1 week from unfamiliar technical docs to a live demo for a CEO.",
-      ],
+      text: "I joined to design. Then came a partner’s API, then the demos, then the backlog. Somewhere in there, the job outgrew the title.",
     },
     {
       title: "IMT Ghaziabad",
       note: "PGDM",
       when: "2026 to 2028",
-      lines: [
-        "By then I was doing product work and wanted the business skills to do it properly. That’s why I’m at IMT.",
-        "Now at IMT Ghaziabad adding the business side.",
-      ],
+      text: "I knew how to make things. I wanted to understand the business behind them, so I went back to class.",
     },
-  ] as { title: string; note?: string; when: string; lines: string[] }[],
+  ] as { title: string; note?: string; when: string; text: string }[],
 };
 
 /** One Outside work card. `image` is a file in public/outside/. */
@@ -332,7 +349,7 @@ const OUTSIDE_PHOTO = { image: "/outside/ux-session-wide.jpg", focus: "50% 50%" 
 
 export const outside = {
   id: "outside-work",
-  heading: "Outside work",
+  heading: "Meanwhile, off the clock",
   items: [
     {
       title: "Google Crowdsource, Jaipur",
@@ -349,7 +366,7 @@ export const outside = {
       text: "I was on the team when the university was picked as a South Asia pilot for the Google learning programme.",
       ...OUTSIDE_PHOTO,
     },
-    { title: "Workshops for students", text: "10+ workshops run for students.", ...OUTSIDE_PHOTO },
+    { title: "Workshops for students", text: "10+ workshops hosted for students.", ...OUTSIDE_PHOTO },
     { title: "Hack the League", text: "I co-organised and designed Hack the League for 2 seasons.", ...OUTSIDE_PHOTO },
     { title: "IMT’s junior PRISM team", text: "I’m on IMT’s junior PRISM team.", ...OUTSIDE_PHOTO },
     { title: "MarkUp club competition", text: "Runner-up in the MarkUp club competition.", ...OUTSIDE_PHOTO },
@@ -363,8 +380,8 @@ export type Post = { title: string; url: string; date: string; excerpt: string; 
 
 export const writing = {
   id: "writing",
-  heading: "Read my thoughts",
-  intro: "I write on Medium. These are my latest posts, pulled straight from there.",
+  heading: "What I write about",
+  intro: "Mostly AI, product and design. These are my latest posts on Medium.",
   /** Replaces the intro if the feed can't be reached and no posts are listed by hand. */
   unavailable: "I write on Medium. My latest posts are all there.",
   read: "Read",
@@ -411,7 +428,7 @@ export const writing = {
 
 export const map = {
   id: "where-i-sit",
-  heading: "Where I’m aiming to sit",
+  heading: "The seat I’m after",
   axisX: "explains the business",
   axisY: "builds the thing",
   low: "low",
@@ -423,8 +440,11 @@ export const map = {
     topRight: { name: "me", note: "the spot I’m aiming for. I build it and I can say why it matters." },
   },
   caption:
-    "The gap between “I can build it” and “I can explain it to the person signing the cheque” is where I want to work.",
-  lens: { concept: "Perceptual map and competitive positioning.", rest: "" } satisfies LensTag,
+    "Some people can build it. Some can explain it to the person signing the cheque. I want to do both.",
+  note: {
+    concept: "Perceptual map",
+    how: "I plotted people on two things, building and explaining. The empty corner is where I want to be.",
+  } satisfies ClassNote,
 };
 
 export const scan = {
@@ -441,14 +461,17 @@ export const scan = {
     },
     {
       label: "Opportunities",
-      text: "The UAE’s push on AI, hospitality and tourism fits what I’ve built. Voice AI for hotels is a short walk from my last job.",
+      text: "The push for AI in hospitality and tourism fits what I’ve built. Voice AI for hotels is a short walk from my last job.",
     },
     {
       label: "Threats",
       text: "AI tools make building cheaper for everyone. So my edge has to be deciding what to build and why, not just building it.",
     },
   ] satisfies Field[],
-  lens: { concept: "SWOT", rest: ", applied to myself." } satisfies LensTag,
+  note: {
+    concept: "SWOT",
+    how: "The same four boxes used on companies, pointed at me. Weaknesses included.",
+  } satisfies ClassNote,
 };
 
 export const story = {
@@ -457,50 +480,56 @@ export const story = {
   /** Pull quote, lifted from the first paragraph. */
   pull: "deciding how a product works for the person using it.",
   paragraphs: [
-    "I was an engineering student when a hackathon design task showed me what I actually liked: deciding how a product works for the person using it. I spent about a year and a half teaching myself design, then started working with startups from my 7th semester. I shipped apps at Wooloka (Testwin and UMLA), then designed a whole platform at Uniflik.",
+    "I was an engineering student when a design task at Hack the League showed me what I actually liked: deciding how a product works for the person using it. I spent about a year and a half teaching myself design, then started working with startups from my 7th semester. I shipped apps at Wooloka (Testwin and UMLA), then designed a whole platform at Uniflik.",
     "At QuibbleAI I joined as a designer and kept picking up more: partner integrations, demos, the backlog, the plan to let clients configure their own agents. By then I was doing product work and wanted the business skills to do it properly. That’s why I’m at IMT.",
   ],
-  lens: { concept: "Brand story and origin narrative.", rest: "" } satisfies LensTag,
+  note: {
+    concept: "Brand story",
+    how: "Brands have an origin story, so here is mine: where it started, what changed and why I’m here now.",
+  } satisfies ClassNote,
 };
 
 export const closing = {
   id: "contact",
   headline: "Got a messy idea? Send it over.",
-  line: "Summer 2027, UAE, product, platform or digital roles. If your team has something unclear that should become something clickable, I’d like 20 minutes.",
+  line: "One line is enough to start. I’m looking for a summer 2027 internship in product, platform or digital roles.",
   buttons: { email: "Email me", linkedin: "LinkedIn", medium: "Medium", cv: "Download my CV" },
-  lens: { concept: "Call to action and conversion.", rest: "" } satisfies LensTag,
+  note: {
+    concept: "Call to action",
+    how: "One ask, in the same words from the top of the page to the bottom, so the next step is always clear.",
+  } satisfies ClassNote,
 };
 
+/** The pin beside a section number, and the note it opens. */
+export const classNotes = { from: "From marketing class", all: "See every concept I used" };
+
 export const report = {
-  title: "Marketing lens report",
-  intro:
-    "The lens tags cover: positioning, value proposition, segmentation and targeting, features versus benefits, reasons to believe, case-based storytelling, perceptual map, SWOT, brand story, and call to action.",
+  title: "Marketing class, applied",
+  intro: "I built this page with the concepts from my marketing class. Here’s each one, and where to see it at work.",
   journeyLabel: "Visitor journey",
-  /* The doc's "sections 2 to 4" (segments, value, proof) are named here, since the page order differs from the doc. */
   journey: [
     { stage: "attention", where: "in the hero", id: hero.id },
     { stage: "interest", where: "in the proof, value and segment sections", id: proof.id },
     { stage: "desire", where: "in the case files", id: cases.id },
     { stage: "action", where: "in the closing section", id: closing.id },
   ],
-  columns: ["Concept", "Section", "Lens tag"] as const,
+  columns: ["Concept", "Where", "How I used it"] as const,
   back: "Back to the page",
-  /* Section numbers match the numbers shown on the page. */
+  /* In page order. Section numbers match the numbers shown on the page. */
   rows: [
-    { concept: "Positioning", id: hero.id, section: "Hero", lens: hero.lens },
-    { concept: "Value proposition", id: hero.id, section: "Hero", lens: hero.lens },
-    { concept: "Segmentation and targeting", id: segments.id, section: `07 ${segments.heading}`, lens: segments.lens },
-    { concept: "Features versus benefits", id: value.id, section: `06 ${value.heading}`, lens: value.lens },
-    { concept: "Reasons to believe", id: proof.id, section: `01 ${proof.heading}`, lens: proof.lens },
-    { concept: "Case storytelling", id: cases.id, section: `02 ${cases.heading}`, lens: cases.lens },
-    { concept: "Perceptual map", id: map.id, section: `08 ${map.heading}`, lens: map.lens },
-    { concept: "SWOT", id: scan.id, section: `09 ${scan.heading}`, lens: scan.lens },
-    { concept: "Brand story", id: story.id, section: `10 ${story.heading}`, lens: story.lens },
-    { concept: "Call to action", id: closing.id, section: "11 Closing", lens: closing.lens },
+    { id: hero.id, section: "Hero", note: hero.note },
+    { id: proof.id, section: `01 ${proof.heading}`, note: proof.note },
+    { id: cases.id, section: `02 ${cases.heading}`, note: cases.note },
+    { id: segments.id, section: `06 ${segments.heading}`, note: segments.note },
+    { id: value.id, section: `07 ${value.heading}`, note: value.note },
+    { id: map.id, section: `08 ${map.heading}`, note: map.note },
+    { id: scan.id, section: `09 ${scan.heading}`, note: scan.note },
+    { id: story.id, section: `10 ${story.heading}`, note: story.note },
+    { id: closing.id, section: "11 Closing", note: closing.note },
   ],
 };
 
 export const notFound = {
-  heading: "Nothing to click here yet.",
+  heading: "Nothing built here yet.",
   back: "Back to the page",
 };

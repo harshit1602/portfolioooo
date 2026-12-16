@@ -20,10 +20,11 @@ const openTo = hero.status.find((s) => s.label === "Open to");
 /**
  * The portrait in front of the big name, with cursor tags floating around it and the status pill
  * at its foot. A normal photo fades into the page at its edges; a cut-out PNG (photo.cutout) does not.
+ * Hovering the portrait fades to the second photo.
  * During the intro the pill counts the build's agents and layers (HeroBuild fills it in).
  */
 export function HeroPhoto() {
-  const { src, alt, cutout, placeholder } = hero.photo;
+  const { src, hoverSrc, alt, cutout, placeholder } = hero.photo;
 
   return (
     <div className="hero-figure">
@@ -37,6 +38,11 @@ export function HeroPhoto() {
             sizes="(min-width: 1200px) 36vw, 75vw"
             className={`object-bottom ${cutout ? "object-contain" : "object-cover"}`}
           />
+          {hoverSrc && (
+            <span className="hero-photo-alt">
+              <Image src={hoverSrc} alt="" fill sizes="(min-width: 1200px) 50vw, 100vw" className="object-contain object-bottom" />
+            </span>
+          )}
         </figure>
       ) : (
         <figure className="hero-photo grid place-items-center border border-dashed border-mute text-mute">

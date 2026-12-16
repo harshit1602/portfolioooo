@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { cases, hero } from "@/content/content";
 import { IdeaTrigger } from "@/components/idea/IdeaTrigger";
-import { LensTag } from "@/components/ui/LensTag";
 import { HeroTitle } from "./HeroTitle";
 import { HeroPhoto } from "./HeroPhoto";
 import { HeroMotion } from "./HeroMotion";
@@ -28,7 +27,6 @@ export function Hero() {
         <HeroPhoto />
 
         <div className="hero-copy">
-          <LensTag tag={hero.lens} className="mb-6 max-w-[28rem]" />
           <p className="font-display text-lg font-semibold">{hero.greeting}</p>
           <HeroTitle className="mt-3 text-[clamp(2.25rem,2.6vw,2.375rem)] leading-[1] tracking-[-0.03em]" />
           <p className="mt-5 max-w-[32em] text-[0.9375rem] leading-[1.55] text-fg/80">{hero.sub}</p>

@@ -8,7 +8,7 @@ const edges = ["md:border-r md:border-b", "md:border-b", "md:border-r", ""];
 export function Scan() {
   return (
     <section id={scan.id} aria-labelledby="scan-title" className="wrap py-[var(--section)]">
-      <SectionTitle num="09" lens={scan.lens} id="scan-title">
+      <SectionTitle num="09" note={scan.note} id="scan-title">
         {scan.heading}
       </SectionTitle>
 

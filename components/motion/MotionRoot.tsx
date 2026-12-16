@@ -79,10 +79,16 @@ export function MotionRoot() {
           gsap.to(c.firstElementChild, { scale: target && !text ? 2 : 1, duration: 0.3, ease: "power3.out" });
         };
         const hide = () => gsap.to(c, { opacity: 0, duration: 0.2 });
+        /* An embedded site shows its own cursor */
+        const over = (e: PointerEvent) => {
+          if (e.target instanceof HTMLIFrameElement) hide();
+        };
         window.addEventListener("pointermove", move);
+        document.addEventListener("pointerover", over);
         document.addEventListener("pointerleave", hide);
         cleanups.push(() => {
           window.removeEventListener("pointermove", move);
+          document.removeEventListener("pointerover", over);
           document.removeEventListener("pointerleave", hide);
           document.documentElement.classList.remove("has-cursor");
         });

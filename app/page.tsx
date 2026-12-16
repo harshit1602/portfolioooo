@@ -1,3 +1,4 @@
+import { PageCanvas } from "@/components/canvas/PageCanvas";
 import { SiteNav } from "@/components/nav/SiteNav";
 import { SiteFooter } from "@/components/nav/SiteFooter";
 import { IdeaPanel } from "@/components/idea/IdeaPanel";
@@ -14,7 +15,8 @@ import { Scan } from "@/components/sections/Scan";
 import { Story } from "@/components/sections/Story";
 import { Closing } from "@/components/sections/Closing";
 
-/* Section numbers on the page follow this order, starting after the hero. Outside work and Writing
+/* The page reads as a story: the results, the messes behind them, how I got here, then the visitor's
+   own mess, and the longer Story before the close. Section numbers on the page follow this order, starting after the hero. Outside work and Writing
    sit right after Experience, so the photos and posts are seen early. */
 export default function Home() {
   return (
@@ -23,15 +25,16 @@ export default function Home() {
         Skip to content
       </a>
       <SiteNav />
-      <main id="main">
+      <main id="main" className="relative isolate">
+        <PageCanvas />
         <Hero />
         <Proof />
         <CaseFiles />
         <Experience />
         <Outside />
         <Writing />
-        <Value />
         <Segments />
+        <Value />
         <Positioning />
         <Scan />
         <Story />

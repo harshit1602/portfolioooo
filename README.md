@@ -1,6 +1,6 @@
 # Harshit Goyal | I build products
 
-A one-page portfolio for Harshit Goyal (PGDM, IMT Ghaziabad). It has a Marketing lens toggle and a `/report` page that maps each marketing concept to the section that carries it.
+A one-page portfolio for Harshit Goyal (PGDM, IMT Ghaziabad). Small pins beside the section numbers name the marketing class concept each section uses, and `/report` lists them all.
 
 ## Run it
 
@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Add `?lens=1` to the URL to open the page with the marketing lens on.
+Open http://localhost:3000.
 
 - `npm run build` makes a production build.
 - `npm run lint` and `npm run typecheck` check the code.

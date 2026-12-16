@@ -1,5 +1,4 @@
 import { experience } from "@/content/content";
-import { Rich } from "@/components/ui/Rich";
 import { ExperienceMotion } from "./ExperienceMotion";
 
 /**
@@ -8,7 +7,7 @@ import { ExperienceMotion } from "./ExperienceMotion";
  */
 export function Experience() {
   return (
-    <section id={experience.id} aria-labelledby="experience-title" className="on-paper py-[var(--section)]">
+    <section id={experience.id} aria-labelledby="experience-title" className="on-paper dots py-[var(--section)]">
       <div className="wrap grid-12 gap-y-14">
         <div className="col-span-12 lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+56px)]">
@@ -33,19 +32,13 @@ export function Experience() {
               <li key={n.title} className="tl-node">
                 <span className="tl-dot" aria-hidden="true" />
                 <p className="label text-mute">
-                  <Rich text={n.when} />
+                  {n.when}
                   {n.note && <span className="ml-4 text-fg">{n.note}</span>}
                 </p>
                 <h3 className="tl-title mt-2 font-display text-[clamp(1.75rem,2.8vw,2.5rem)] leading-[1.02] font-bold tracking-[-0.02em]">
                   {n.title}
                 </h3>
-                <ul className="tl-lines mt-4 space-y-2 text-[1rem] leading-[1.55]">
-                  {n.lines.map((line) => (
-                    <li key={line} className="max-w-[36em]">
-                      {line}
-                    </li>
-                  ))}
-                </ul>
+                <p className="tl-lines mt-4 max-w-[34em] text-[1.0625rem] leading-[1.55]">{n.text}</p>
               </li>
             ))}
           </ol>

@@ -15,7 +15,7 @@ function meta(post: Post) {
 /** One post. The Read link stretches over the whole card, so the card is one click target. */
 function PostCard({ post, feature }: { post: Post | null; feature: boolean }) {
   return (
-    <article className="relative flex h-full flex-col overflow-hidden rounded-[4px] border border-line transition-colors hover:border-fg">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-bg transition-colors hover:border-fg">
       {feature && (
         <div className="relative aspect-[16/9] border-b border-line bg-line/40">
           {post?.image ? (
