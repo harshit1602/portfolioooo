@@ -253,8 +253,36 @@ const quibble = {
     role: "Platform design",
     outcome: "A new platform for AI voice agents, from the ground up.",
     body: "There was no old version to fix. I studied the rivals, drew it screen by screen and took every round back to the founders.",
-    frame: { label: "Illustration of the platform", name: "QuibbleAI" },
-    screenshots: "[2 or 3 screenshots, if allowed]",
+    /** Real screens. `focus` is where the camera ends up: left, top and width, as parts of the whole image. */
+    tour: {
+      label: "Screens from the agent platform",
+      screens: [
+        {
+          step: "Log in",
+          src: "/quibbleai/login.webp",
+          width: 2000,
+          height: 1114,
+          alt: "The login page, next to the line “The Next-Gen Restaurant Voice OS”",
+          focus: { x: 0.52, y: 0.05, width: 0.46 },
+        },
+        {
+          step: "Pick an agent",
+          src: "/quibbleai/agents.webp",
+          width: 2000,
+          height: 1297,
+          alt: "Creating a new agent: food ordering, reservations or general queries",
+          focus: { x: 0.18, y: 0.34, width: 0.54 },
+        },
+        {
+          step: "Tune it",
+          src: "/quibbleai/configure.webp",
+          width: 1440,
+          height: 1131,
+          alt: "An agent’s settings: model, language, voice, speed, and sliders for emotions such as positivity and curiosity",
+          focus: { x: 0.625, y: 0.665, width: 0.375 },
+        },
+      ],
+    },
   },
 };
 
@@ -339,40 +367,33 @@ export const experience = {
   ] as { title: string; note?: string; when: string; text: string }[],
 };
 
-/** One Outside work card. `image` is a file in public/outside/. */
-export type OutsideItem = { title: string; text: string; image: string; focus?: string };
+/** A position or committee, shown as an event pass. `foot` is the small line at the bottom: dates, or "Now".
+    `logo` is a file in public/logos. */
+export type Role = { org: string; role: string; foot: string; logo: string; now?: boolean };
 
-/* Every card uses a portrait crop of the UX session photo until the real ones are added: put each
-   photo in public/outside/ and point its card's `image` at it (`focus` moves the crop). Portrait or
-   square photos look sharpest. Card text is the doc's Outside work paragraph, one sentence each. */
-const OUTSIDE_PHOTO = { image: "/outside/ux-session-wide.jpg", focus: "50% 50%" };
-
+/* The photos aren't listed here: every image in public/outside shows on its own (lib/outsidePhotos.ts) */
 export const outside = {
   id: "outside-work",
   heading: "Meanwhile, off the clock",
-  items: [
-    {
-      title: "Google Crowdsource, Jaipur",
-      text: "I led the Jaipur community for Google Crowdsource and earned the Influencer tier for community building.",
-      ...OUTSIDE_PHOTO,
-    },
-    {
-      title: "My college’s first offline UX session",
-      text: "I ran my college’s first offline UX session, with 120+ people in the room.",
-      ...OUTSIDE_PHOTO,
-    },
-    {
-      title: "Google learning programme pilot",
-      text: "I was on the team when the university was picked as a South Asia pilot for the Google learning programme.",
-      ...OUTSIDE_PHOTO,
-    },
-    { title: "Workshops for students", text: "10+ workshops hosted for students.", ...OUTSIDE_PHOTO },
-    { title: "Hack the League", text: "I co-organised and designed Hack the League for 2 seasons.", ...OUTSIDE_PHOTO },
-    { title: "IMT’s junior PRISM team", text: "I’m on IMT’s junior PRISM team.", ...OUTSIDE_PHOTO },
-    { title: "MarkUp club competition", text: "Runner-up in the MarkUp club competition.", ...OUTSIDE_PHOTO },
-  ] satisfies OutsideItem[] as OutsideItem[],
-  offScreen: "Off screen: anime, e-sports and geopolitics.",
-  carousel: { label: "Outside work photos" },
+  photosLabel: "Photos from outside work",
+  roles: {
+    heading: "Positions of responsibility",
+    items: [
+      { org: "PRISM", role: "Junior member, IMT Ghaziabad", foot: "Now", logo: "prism.webp", now: true },
+      { org: "Hack the League", role: "Co-organiser and designer, 2 seasons", foot: "2021 to 2024", logo: "hack-the-league.webp" },
+      { org: "CodeChef JU Chapter", role: "Events lead", foot: "2022 to 2023", logo: "codechef.webp" },
+      { org: "Google Crowdsource", role: "Jaipur community lead", foot: "Influencer", logo: "google-crowdsource.webp" },
+    ] as Role[],
+  },
+  /** Each interest is its own small scene in components/interests */
+  interests: {
+    heading: "Off screen",
+    items: { anime: "Anime", geopolitics: "Geopolitics", f1: "Formula 1", esports: "E-sports" },
+    more: { anime: "One Piece", animeAlt: "Someone in a cape and horned helmet facing a huge glowing mural, from One Piece", geopolitics: "New Delhi to", f1: "Lewis Hamilton" },
+    /** Capitals the map draws a route to, in order. A new one needs its place in WorldMap.tsx. */
+    routes: ["Washington", "Brussels", "Moscow", "Beijing", "Canberra"],
+    game: { target: "Hit the target", start: "Hit the dot", hit: "hit", hits: "hits", again: "Again?" },
+  },
 };
 
 /** A Medium post, as read from the feed or typed into `writing.posts` by hand. */

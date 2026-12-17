@@ -3,6 +3,10 @@ import type { Post } from "@/content/content";
 /* Reads the latest posts from a Medium profile's RSS feed, on the server. The page is rebuilt in the
    background at most every six hours, so a new post shows up without a redeploy. */
 const REVALIDATE_SECONDS = 6 * 60 * 60;
+/* In dev, ask every time: a cached feed is refreshed behind our back, and on a network that blocks
+   Medium Next prints each failed refresh as an error that the catch below never sees. */
+const CACHING: RequestInit =
+  process.env.NODE_ENV === "development" ? { cache: "no-store" } : { next: { revalidate: REVALIDATE_SECONDS } };
 const WORDS_PER_MINUTE = 230;
 const EXCERPT_CHARS = 170;
 
@@ -104,7 +108,7 @@ export async function getMediumPosts(profile: string, limit: number): Promise<Po
         accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
         "user-agent": "Mozilla/5.0 (compatible; PortfolioFeedReader/1.0)",
       },
-      next: { revalidate: REVALIDATE_SECONDS },
+      ...CACHING,
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return [];

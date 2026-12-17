@@ -1,15 +1,18 @@
+import type { Icon } from "@phosphor-icons/react";
+/* One file per icon: the full index makes the dev server compile all 1,500 */
+import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/ssr/LinkedinLogo";
+import { MediumLogoIcon } from "@phosphor-icons/react/dist/ssr/MediumLogo";
 import { closing, hero, links } from "@/content/content";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { IdeaTrigger } from "@/components/idea/IdeaTrigger";
 import { TodoChip } from "@/components/ui/TodoChip";
 import { ClosingMotion } from "./ClosingMotion";
 
-function OutLink({ href, label }: { href: string; label: string }) {
+function OutLink({ href, label, icon: Glyph }: { href: string; label: string; icon: Icon }) {
   if (!href) return <TodoChip>{label}</TodoChip>;
   return (
-    <a href={href} className="btn btn-line" target="_blank" rel="noreferrer" data-cursor="visit">
-      {label}
-      <span aria-hidden="true">&nbsp;↗</span>
+    <a href={href} className="btn btn-line btn-icon" target="_blank" rel="noreferrer" aria-label={label} title={label} data-cursor="visit">
+      <Glyph size={24} aria-hidden="true" />
     </a>
   );
 }
@@ -43,10 +46,10 @@ export function Closing() {
 
       <ul className="mt-14 flex flex-wrap items-center gap-3 border-t border-line pt-6">
         <li>
-          <OutLink href={links.linkedin} label={buttons.linkedin} />
+          <OutLink href={links.linkedin} label={buttons.linkedin} icon={LinkedinLogoIcon} />
         </li>
         <li>
-          <OutLink href={links.medium} label={buttons.medium} />
+          <OutLink href={links.medium} label={buttons.medium} icon={MediumLogoIcon} />
         </li>
         <li>
           <a href={links.cv} download className="btn btn-line" data-cursor="save">

@@ -9,10 +9,16 @@ next-env.d.ts
 
 # Local only: the reference video and photos the site does not use
 /public/build.mp4
-/public/Hacktheleagu120.jpg
+/public/Hacktheleagu*.jpg
 /public/crowdsource learning program.jpg
-/public/IMG-20260706-WA0071.jpg.jpeg
+/public/IMG-*
 /public/harshit.jpg
 /public/harshit.png
 /public/Blazer.png
+/public/IMTeamPRISM.png
+/public/Hack the league legacy logo.png
+/public/cslogo.png
+/public/cc-logo.png
+/public/quibbleai?.png
+/public/IMG_*
 /public/WhatsApp Image*.jpeg

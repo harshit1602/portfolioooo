@@ -1,4 +1,3 @@
-import { PageCanvas } from "@/components/canvas/PageCanvas";
 import { SiteNav } from "@/components/nav/SiteNav";
 import { SiteFooter } from "@/components/nav/SiteFooter";
 import { IdeaPanel } from "@/components/idea/IdeaPanel";
@@ -14,6 +13,7 @@ import { Positioning } from "@/components/sections/Positioning";
 import { Scan } from "@/components/sections/Scan";
 import { Story } from "@/components/sections/Story";
 import { Closing } from "@/components/sections/Closing";
+import { LitDots } from "@/components/ui/LitDots";
 
 /* The page reads as a story: the results, the messes behind them, how I got here, then the visitor's
    own mess, and the longer Story before the close. Section numbers on the page follow this order, starting after the hero. Outside work and Writing
@@ -26,7 +26,7 @@ export default function Home() {
       </a>
       <SiteNav />
       <main id="main" className="relative isolate">
-        <PageCanvas />
+        <LitDots />
         <Hero />
         <Proof />
         <CaseFiles />

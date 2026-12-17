@@ -26,7 +26,7 @@ Every word on the site is in `content/content.ts`, copied from `content.md`, whi
 - Anything in `[square brackets]` shows as a dashed TODO tag. Replace it with the real thing.
 - Links (email, LinkedIn, Medium, SitesforUX) are in the `links` object at the top of the file.
 - The Writing section reads your latest posts from the Medium feed of `links.medium` (`lib/medium.ts`), and refreshes every 6 hours.
-- Outside work photos go in `public/outside/`. Point each card's `image` in `outside.items` at its photo.
+- Off the clock photos: drop any image into `public/outside/` and it shows up in its own shape. Name it `4-what-it-shows.jpg`: the number sets the order and the rest is read out by screen readers. An `.mp4` with the same name as a photo plays silently over it. Roles and interests are in `outside` in `content/content.ts`. Add `public/one-piece.jpg` and the anime tile shows it instead of the drawing.
 - Replace `public/cv.pdf` with the real CV, keeping the same file name.
 - The hero photo is `public/harshit.jpg`. To swap it, replace the file, or change `hero.photo.src`. `hero.photo.focus` moves the crop (for example `"50% 30%"` shows more of the top).
 - Everything still to fill in is listed in [TODO.md](TODO.md).

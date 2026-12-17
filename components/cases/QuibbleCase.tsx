@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cases, type CaseMeta } from "@/content/content";
 import { CaseIndex, CaseShell, caseOutcome, caseTitle } from "./CasePanel";
 import { BookingCall } from "./visuals/BookingCall";
-import { AgentPlatform } from "./visuals/AgentPlatform";
+import { PlatformTour } from "./visuals/PlatformTour";
 
 const { quibble } = cases;
 
@@ -45,7 +45,7 @@ export function QuibbleCase({ index }: { index: string }) {
         <Half
           id={`${titleId}-b`}
           meta={quibble.platform}
-          visual={<AgentPlatform />}
+          visual={<PlatformTour />}
           className="border-t border-line lg:border-t-0 lg:border-l lg:pl-12"
         />
       </div>
