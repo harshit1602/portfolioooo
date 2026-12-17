@@ -14,7 +14,7 @@ export const links = {
   email: "iuxerharshit@gmail.com",
   linkedin: "https://www.linkedin.com/in/iuxerharshit",
   medium: "https://medium.com/@iuxerharshit",
-  sitesforux: "https://sitesforux.com",
+  sitesforux: "https://sitesforuxv2.vercel.app",
   cv: "/cv.pdf",
 };
 
@@ -299,8 +299,18 @@ export const cases = {
     body: "Good design resources were everywhere, but nobody kept them in order. So I did.",
     role: "All of it",
     tools: "Next.js, AI tools, a spreadsheet",
-    /** The live site is links.sitesforux. */
-    preview: { link: "Live link", browse: "Browse it here", loading: "Loading the live site" },
+    /**
+     * The live site is links.sitesforux. It doesn't allow itself inside other pages (X-Frame-Options), so the
+     * window shows `still`, a picture of the page taken on 17 Dec 2026. Once the site allows it, set still to
+     * null and the real site loads in the window again.
+     */
+    preview: {
+      link: "Live link",
+      open: "Open the site",
+      browse: "Browse it here",
+      loading: "Loading the live site",
+      still: { src: "/sitesforux.webp", width: 1600, height: 6830 } as { src: string; width: number; height: number } | null,
+    },
   },
   uniflik: {
     title: "Uniflik",

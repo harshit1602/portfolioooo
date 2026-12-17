@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { cases, links } from "@/content/content";
 import { useInView } from "@/lib/useInView";
@@ -8,8 +9,9 @@ const { title, preview } = cases.sitesforux;
 const url = links.sitesforux;
 
 /**
- * The live SitesforUX in a browser window, filling the height it is given. The page keeps scrolling
- * over it until the visitor clicks to browse, and takes over again once they leave.
+ * SitesforUX in a browser window, filling the height it is given: a picture of the page that scrolls by itself
+ * and opens the site, or, without a picture, the live site. The page keeps scrolling over the live one until
+ * the visitor clicks to browse, and takes over again once they leave.
  */
 export function BrowserFrame({ className = "" }: { className?: string }) {
   const view = useRef<HTMLDivElement>(null);
@@ -46,23 +48,32 @@ export function BrowserFrame({ className = "" }: { className?: string }) {
         className="relative h-[440px] md:h-[560px] lg:h-auto lg:min-h-[380px] lg:flex-1"
         onPointerLeave={(e) => e.pointerType === "mouse" && setBrowsing(false)}
       >
-        {/* Sits behind the site, which covers it once it has loaded */}
-        <p className="label absolute inset-0 grid place-items-center text-mute" aria-hidden="true">
-          {preview.loading}
-        </p>
-        <iframe
-          ref={frame}
-          src={url}
-          title={`${title} live preview`}
-          loading="lazy"
-          tabIndex={browsing ? 0 : -1}
-          /* Large screens: drawn at 125% and scaled back, so the site keeps its desktop layout */
-          className="absolute inset-0 size-full lg:size-[125%] lg:origin-top-left lg:scale-80"
-        />
-        {!browsing && (
-          <button type="button" onClick={browse} data-cursor="open" className="absolute inset-0 flex items-end p-4 md:justify-center md:pb-5">
-            <span className="rounded-full bg-signal px-3.5 py-2.5 whitespace-nowrap text-sm font-medium text-ink">{preview.browse}</span>
-          </button>
+        {preview.still ? (
+          <a href={url} target="_blank" rel="noreferrer" data-cursor="visit" className="site-still" data-play={inView || undefined}>
+            <Image src={preview.still.src} alt="" width={preview.still.width} height={preview.still.height} sizes="(min-width: 1024px) 1120px, 100vw" />
+            <span className="preview-pill">{preview.open}</span>
+          </a>
+        ) : (
+          <>
+            {/* Sits behind the site, which covers it once it has loaded */}
+            <p className="label absolute inset-0 grid place-items-center text-mute" aria-hidden="true">
+              {preview.loading}
+            </p>
+            <iframe
+              ref={frame}
+              src={url}
+              title={`${title} live preview`}
+              loading="lazy"
+              tabIndex={browsing ? 0 : -1}
+              /* Large screens: drawn at 125% and scaled back, so the site keeps its desktop layout */
+              className="absolute inset-0 size-full lg:size-[125%] lg:origin-top-left lg:scale-80"
+            />
+            {!browsing && (
+              <button type="button" onClick={browse} data-cursor="open" className="absolute inset-0">
+                <span className="preview-pill">{preview.browse}</span>
+              </button>
+            )}
+          </>
         )}
       </div>
     </div>

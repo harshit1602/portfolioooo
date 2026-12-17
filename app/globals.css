@@ -1593,6 +1593,53 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
   }
 }
 
+/* 02 SitesforUX: the picture of the site scrolls down and back while it is on screen (BrowserFrame.tsx) */
+.site-still {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.site-still img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  animation: site-still 45s ease-in-out infinite alternate paused;
+}
+.site-still[data-play]:not(:hover) img {
+  animation-play-state: running;
+}
+@keyframes site-still {
+  0%,
+  6% {
+    transform: none;
+  }
+  94%,
+  100% {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+.preview-pill {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .preview-pill {
+    bottom: 20px;
+    left: 50%;
+    translate: -50%;
+  }
+}
+
 /* 01 QuibbleAI: the booking call (BookingCall.tsx). Wave, subtitle, answers, then the booking's steps. */
 .call {
   display: flex;
