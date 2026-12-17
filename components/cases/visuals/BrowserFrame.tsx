@@ -50,7 +50,7 @@ export function BrowserFrame({ className = "" }: { className?: string }) {
       >
         {preview.still ? (
           <a href={url} target="_blank" rel="noreferrer" data-cursor="visit" className="site-still" data-play={inView || undefined}>
-            <Image src={preview.still.src} alt="" width={preview.still.width} height={preview.still.height} sizes="(min-width: 1024px) 1120px, 100vw" />
+            <Image src={preview.still.src} alt={preview.about} width={preview.still.width} height={preview.still.height} sizes="(min-width: 1024px) 1120px, 100vw" />
             <span className="preview-pill">{preview.open}</span>
           </a>
         ) : (

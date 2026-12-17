@@ -52,7 +52,7 @@ With reduced motion, everything shows in its final state.
 | Lighthouse mobile: accessibility 100, SEO 100 | Pass. Accessibility is 100, best practices 100 and SEO 100 on `/` and on `/report`. |
 | Responsive at 390, 768 and 1440 | Pass. There is no sideways scroll at any of the three widths. Below 1024px the case panels stop pinning and use simple reveals. |
 | One h1, heading order, focus states, AA contrast | Pass. There is one h1 per page and h2 then h3 within sections. Focus rings are signal green (ink on paper). The idea panel, the marketing class pins (Escape closes a note) and the photo row in Off the clock (Tab focuses it, which pauses it) work from the keyboard. |
-| SEO | Pass. The title and meta description come from the doc, plus Open Graph and Twitter tags, a generated OG image, `sitemap.xml`, `robots.txt` and JSON-LD for a Person. |
+| SEO | Pass. The title and meta description name the role, college and internship people search for, plus Open Graph and Twitter tags, a generated OG image, `sitemap.xml` with images, `robots.txt` and JSON-LD for the profile page, the person, the site and SitesforUX. |
 | No console errors | Pass at every width, with motion on and off. |
 | Plain English commits, no emoji | Not done yet. There are no commits, because git is not set up in this folder. |
 

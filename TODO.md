@@ -12,7 +12,8 @@ Each item below shows on the site as a dashed **TODO** tag until you fill it in.
 | 5 | `public/cv.pdf` | Closing "Download my CV" | Replace the placeholder file and keep the name. |
 | 5b | Hero photo | Hero, the portrait in front of your name | Done. It uses `public/harshit-cutout.png`, a copy of your `harshit.png` trimmed to you. To change the photo, save a new PNG with a transparent background and the bottom cut straight across, trim it to the person, and point `hero.photo.src` at it. If its shape differs from 623 by 887, change `aspect-ratio` on `.hero-figure` in `app/globals.css`. |
 | 5c | Profiles for @iuxerharshit, and the footer sign-off | Footer (to be redesigned) and search data | Send the links of every profile that uses the handle. They go in `links` in `content.ts`, feed the JSON-LD `sameAs` list, and sit beside a large "@iuxerharshit" sign-off in the redesigned footer. The handle and its meaning are in `site.handle` and `site.handleMeaning`. |
-| 6 | Live site URL | Canonical URL, OG image, sitemap, robots, JSON-LD | In Vercel, open Settings, then Environment Variables, and add `NEXT_PUBLIC_SITE_URL`. Until then the default is `https://harshitgoyal.vercel.app`. |
+| 6 | Live site URL | Canonical URL, OG image, sitemap, robots, JSON-LD | Now follows the main domain in Vercel by itself. `harshitgoyal.vercel.app` belongs to someone else, so if `NEXT_PUBLIC_SITE_URL` is set to it in Vercel, delete it. |
+| 7 | Google Search Console | Search results | Add the site, paste the code into `site.googleVerification` in `content.ts`, deploy, verify and submit `sitemap.xml`. |
 
 ## Placeholders from the doc
 

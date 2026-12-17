@@ -25,7 +25,8 @@ async function loadFont(spec: string, text: string): Promise<ArrayBuffer | null>
 
 export default async function OpengraphImage() {
   const { rough, resolved } = hero.headline;
-  const font = await loadFont("Bricolage+Grotesque:wght@800", rough + resolved + site.name);
+  const byline = `${site.name}, ${site.role.toLowerCase()}`;
+  const font = await loadFont("Bricolage+Grotesque:wght@800", rough + resolved + byline);
 
   return new ImageResponse(
     (
@@ -47,7 +48,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", maxWidth: 1050, marginTop: 8 }}>{resolved}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid rgba(139,139,133,0.4)", paddingTop: 24 }}>
-          <div style={{ fontSize: 32 }}>{site.name}</div>
+          <div style={{ fontSize: 32 }}>{byline}</div>
           <div style={{ width: 56, height: 28, borderRadius: 4, background: SIGNAL }} />
         </div>
       </div>

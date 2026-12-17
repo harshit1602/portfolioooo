@@ -59,5 +59,10 @@ lib/              fonts, motion loader, in-view hook
 
 1. Push this folder to a GitHub repository.
 2. In Vercel, choose Add New, then Project, and import the repository. The defaults are correct.
-3. In Settings, then Environment Variables, add `NEXT_PUBLIC_SITE_URL` with the final URL.
-4. Deploy, then run PageSpeed Insights on the live URL.
+3. Deploy, then run PageSpeed Insights on the live URL.
+
+## Search engines
+
+- The title, description, role and topics are in `site` in `content/content.ts`. The structured data is built from them in `lib/jsonLd.ts`.
+- The site's address comes from the project's main domain in Vercel. After changing the domain, deploy again. Only set `NEXT_PUBLIC_SITE_URL` to override it.
+- Google Search Console: choose the "HTML tag" method, paste the code into `site.googleVerification`, deploy, click Verify, then submit `sitemap.xml`.

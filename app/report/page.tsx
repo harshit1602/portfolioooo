@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { report, site } from "@/content/content";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { reportJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
-  title: report.title,
-  description: report.intro,
+  title: report.seo.title,
+  description: report.seo.description,
   alternates: { canonical: "/report" },
+  openGraph: {
+    type: "article",
+    url: "/report",
+    siteName: site.name,
+    title: report.seo.title,
+    description: report.seo.description,
+    locale: "en_IN",
+    images: "/opengraph-image",
+  },
+  twitter: { card: "summary_large_image", title: report.seo.title, description: report.seo.description, images: "/twitter-image" },
 };
 
 export default function ReportPage() {
@@ -13,6 +25,7 @@ export default function ReportPage() {
 
   return (
     <main className="wrap py-10 md:py-16">
+      <JsonLd data={reportJsonLd} />
       <Link href="/" className="link text-sm font-semibold">
         ← {site.name}
       </Link>

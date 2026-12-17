@@ -27,11 +27,28 @@ export const site = {
    */
   handle: "iuxerharshit",
   handleMeaning: "UI, UX, er (the one who designs) and Harshit",
-  title: "Harshit Goyal (iuxerharshit) | I build products",
+  /** What people search for. Also the job title in the search data and the line on the share image. */
+  role: "Product designer and builder",
+  /**
+   * The title and description Google shows, and the footer. Keep the title under 60 characters and the
+   * description under 160. "IMT Ghaziabad" sets you apart from other people called Harshit Goyal.
+   */
+  title: "Harshit Goyal | Product Designer & Builder, IMT Ghaziabad",
   description:
-    "I take messy ideas and turn them into products. PGDM student at IMT Ghaziabad, open to summer internships in product, platform and digital roles.",
-  /** Set NEXT_PUBLIC_SITE_URL in Vercel once the domain is final. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://harshitgoyal.vercel.app",
+    "I’m Harshit Goyal (iuxerharshit), a product designer and builder. I design AI voice agents, apps and platforms. Open to summer 2027 product internships.",
+  /** Subjects for the search data. Only things the page backs up. */
+  topics: ["Product design", "UI/UX design", "Product management", "AI voice agents", "Platform design", "Figma", "Next.js", "Developer handoff"],
+  /**
+   * The address search engines are told is the real one. Vercel fills in the project's main domain by itself,
+   * so a new domain needs no change here. NEXT_PUBLIC_SITE_URL overrides it.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://portfolioooo-eight-henna.vercel.app"),
+  /** Google Search Console, "HTML tag" method: paste only the code from content="..." here */
+  googleVerification: "",
 };
 
 export const hero = {
@@ -40,11 +57,11 @@ export const hero = {
     rough: "Give me a messy idea.",
     resolved: "I’ll turn it into a product.",
   },
-  /** The small line above the headline. The sub below no longer repeats "I’m Harshit". */
-  greeting: "Hi, I’m Harshit",
+  /** The small line above the headline. The sub below no longer repeats the name. */
+  greeting: "Hi, I’m Harshit Goyal",
   /** Set huge behind the portrait. Decorative: the h1 is the headline. */
   name: "Harshit",
-  sub: "I scope, design, build and ship. I’ve worked with three startups. Now at IMT Ghaziabad, looking for a summer internship in product, platform or digital.",
+  sub: "I’m a product designer who scopes, builds and ships. I’ve worked with three startups. Now at IMT Ghaziabad, looking for a summer internship in product, platform or digital.",
   /**
    * The portrait in front of the name: a PNG with the background removed, trimmed to the person, so
    * the name shows around you. For a normal photo instead, set cutout to false and its edges fade.
@@ -54,7 +71,7 @@ export const hero = {
   photo: {
     src: "/harshit-cutout.png",
     hoverSrc: "/harshit-blazer.webp",
-    alt: "Harshit Goyal",
+    alt: "Harshit Goyal, product designer and builder",
     cutout: true,
     placeholder: "Your photo",
   },
@@ -183,7 +200,7 @@ const quibble = {
   hotel: {
     title: "One week, and a CEO watching",
     role: "Partner integrations and demos",
-    outcome: "The voice agent completed hotel bookings from start to finish, and the demo went through.",
+    outcome: "The AI voice agent completed hotel bookings from start to finish, and the demo went through.",
     body: "The docs were in a format I’d never used. So the plan was simple: one flawless booking first, the rare cases later.",
     /**
      * The call visitors can take. An illustration: the script is written here, not recorded from the
@@ -296,7 +313,7 @@ export const cases = {
   sitesforux: {
     title: "SitesforUX",
     outcome: "Interest came from 7 countries.",
-    body: "Good design resources were everywhere, but nobody kept them in order. So I did.",
+    body: "Good UI/UX design resources were everywhere, but nobody kept them in order. So I did.",
     role: "All of it",
     tools: "Next.js, AI tools, a spreadsheet",
     /**
@@ -307,6 +324,8 @@ export const cases = {
     preview: {
       link: "Live link",
       open: "Open the site",
+      /** Read out for the picture, and used in the search data */
+      about: "SitesforUX, a curated library of UI/UX design resources and tools",
       browse: "Browse it here",
       loading: "Loading the live site",
       still: { src: "/sitesforux.webp", width: 1600, height: 6830 } as { src: string; width: number; height: number } | null,
@@ -315,7 +334,7 @@ export const cases = {
   uniflik: {
     title: "Uniflik",
     outcome: "Designed and handed to developers in about 20 days.",
-    body: "I cut rework with auto layout, ran the handoff and tested before launch.",
+    body: "I cut rework with Figma auto layout, ran the developer handoff and tested before launch.",
     role: "Design, handoff and QA",
     tools: "Figma, Confluence",
     /** The Figma scene. The stages are the doc's, in its order; the screens are blank on purpose. */
@@ -524,7 +543,9 @@ export const story = {
 export const closing = {
   id: "contact",
   headline: "Got a messy idea? Send it over.",
-  line: "One line is enough to start. I’m looking for a summer 2027 internship in product, platform or digital roles.",
+  line: "One line is enough to start. I’m looking for a summer 2027 internship in product management, platform or digital roles.",
+  /** The same ask, for the search data */
+  seeking: "Summer 2027 internship in product management, platform or digital roles",
   buttons: { email: "Email me", linkedin: "LinkedIn", medium: "Medium", cv: "Download my CV" },
   note: {
     concept: "Call to action",
@@ -580,6 +601,12 @@ export const classNotes = { from: "From marketing class", all: "See every concep
 
 export const report = {
   title: "Marketing class, applied",
+  /** What Google shows for /report */
+  seo: {
+    title: "Marketing Concepts Applied to a Portfolio Website",
+    description:
+      "Positioning, segmentation, SWOT, perceptual map and more: how Harshit Goyal used marketing class concepts to build a product design portfolio.",
+  },
   intro: "I built this page with the concepts from my marketing class. Here’s each one, and where to see it at work.",
   journeyLabel: "Visitor journey",
   journey: [

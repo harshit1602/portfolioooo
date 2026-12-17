@@ -16,7 +16,9 @@ import { Closing } from "@/components/sections/Closing";
 import { LayersPanel } from "@/components/file/LayersPanel";
 import { NoteDrag } from "@/components/file/NoteDrag";
 import { SelectionBox } from "@/components/file/SelectionBox";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { LitDots } from "@/components/ui/LitDots";
+import { homeJsonLd } from "@/lib/jsonLd";
 
 /* The page reads as a story: the results, the messes behind them, how I got here, then the visitor's
    own mess, and the longer Story before the close. Outside work and Writing sit right after
@@ -27,6 +29,7 @@ import { LitDots } from "@/components/ui/LitDots";
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
