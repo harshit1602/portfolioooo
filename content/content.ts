@@ -46,9 +46,9 @@ export const site = {
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://portfolioooo-eight-henna.vercel.app"),
+      : "https://iuxerharshit.vercel.app"),
   /** Google Search Console, "HTML tag" method: paste only the code from content="..." here */
-  googleVerification: "",
+  googleVerification: "iEFd9zBE2QwerHwr7Ft8UdwbbILnyFkQHdBVZK1zaNo",
 };
 
 export const hero = {
