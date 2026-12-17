@@ -1,6 +1,7 @@
 import { outside } from "@/content/content";
 import { Interests } from "@/components/interests/Interests";
-import { SectionTitle } from "@/components/ui/SectionHead";
+import { Frame } from "@/components/file/Frame";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { PhotoLoop } from "./PhotoLoop";
 import { RolePasses } from "./RolePasses";
 
@@ -8,11 +9,9 @@ import { RolePasses } from "./RolePasses";
 export function Outside() {
   const { roles, interests } = outside;
   return (
-    <section id={outside.id} aria-labelledby="outside-title" className="py-[var(--section)]">
+    <Frame id={outside.id} titleId="outside-title" className="py-[var(--section)]">
       <div className="wrap">
-        <SectionTitle num="04" id="outside-title">
-          {outside.heading}
-        </SectionTitle>
+        <SectionTitle id="outside-title">{outside.heading}</SectionTitle>
       </div>
 
       <PhotoLoop />
@@ -23,6 +22,6 @@ export function Outside() {
         <h3 className="label mt-16 font-normal! text-mute md:mt-24">{interests.heading}</h3>
         <Interests />
       </div>
-    </section>
+    </Frame>
   );
 }

@@ -1,20 +1,25 @@
 import type { ReactNode } from "react";
-import { cases, type CaseMeta } from "@/content/content";
+import { cases, caseId, type CaseMeta } from "@/content/content";
 import { Rich } from "@/components/ui/Rich";
 
+type ShellProps = { title: string; titleId: string; fill?: boolean; children: ReactNode };
+
 /**
- * The frame every case file shares. On large screens the panels are sticky, so each one slides over
- * the last; CaseFilesMotion scales and dims the one underneath. `fill` lets the content stretch to the
+ * The shell every case file shares. On large screens the panels are sticky, so each one slides over
+ * the last; CaseFilesMotion shrinks and fades the one underneath. `fill` lets the content stretch to the
  * panel's full height, and wider on big screens, instead of sitting in the middle.
  */
-export function CaseShell({ titleId, fill = false, children }: { titleId: string; fill?: boolean; children: ReactNode }) {
+export function CaseShell({ title, titleId, fill = false, children }: ShellProps) {
   return (
-    <article className="case" aria-labelledby={titleId}>
-      <div className="case-inner">
-        <div className={`wrap w-full py-12 md:py-16 lg:py-8 ${fill ? "lg:flex lg:max-w-[1760px] lg:flex-col lg:self-stretch" : ""}`}>{children}</div>
-        <div className="case-dim" aria-hidden="true" />
-      </div>
-    </article>
+    <>
+      {/* Links land here: the panel itself sticks, so it has no fixed place to scroll to */}
+      <span id={caseId(title)} className="case-anchor" />
+      <article className="case on-ink" aria-labelledby={titleId}>
+        <div className="case-inner">
+          <div className={`wrap w-full py-12 md:py-16 lg:py-8 ${fill ? "lg:flex lg:flex-col lg:self-stretch" : ""}`}>{children}</div>
+        </div>
+      </article>
+    </>
   );
 }
 
@@ -41,9 +46,9 @@ export function CaseIndex({ index, role, tools, className = "" }: { index: strin
   );
 }
 
-export const caseTitle = "case-title font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[0.95] font-bold tracking-[-0.03em]";
+export const caseTitle = "case-title font-display text-[clamp(2.25rem,3.4vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.03em]";
 export const caseOutcome =
-  "max-w-[30em] font-display text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.2] font-semibold text-signal";
+  "max-w-[30em] font-display text-[clamp(1.1875rem,1.4vw,1.4rem)] leading-[1.2] font-semibold text-signal";
 
 type Props = { index: string; meta: CaseMeta; visual: ReactNode };
 
@@ -51,7 +56,7 @@ type Props = { index: string; meta: CaseMeta; visual: ReactNode };
 export function CasePanel({ index, meta, visual }: Props) {
   const titleId = `case-${index}`;
   return (
-    <CaseShell titleId={titleId}>
+    <CaseShell title={meta.title} titleId={titleId}>
       <div className="grid-12 gap-y-8">
         <div className="col-span-12 lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:self-center">
           <h3 id={titleId} className={caseTitle}>
@@ -60,7 +65,7 @@ export function CasePanel({ index, meta, visual }: Props) {
           <p className={`mt-5 ${caseOutcome}`}>
             <Rich text={meta.outcome} />
           </p>
-          <p className="mt-5 max-w-[34em] text-lg leading-[1.5] text-fg/80">{meta.body}</p>
+          <p className="mt-5 max-w-[34em] leading-[1.5] text-fg/80">{meta.body}</p>
         </div>
 
         <CaseIndex

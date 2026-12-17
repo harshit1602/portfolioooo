@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { links, writing, type Post } from "@/content/content";
 import { getMediumPosts, mediumImage } from "@/lib/medium";
-import { SectionTitle } from "@/components/ui/SectionHead";
+import { Frame } from "@/components/file/Frame";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Rich } from "@/components/ui/Rich";
 import { TodoChip } from "@/components/ui/TodoChip";
 
@@ -15,7 +16,7 @@ function meta(post: Post) {
 /** One post. The Read link stretches over the whole card, so the card is one click target. */
 function PostCard({ post, feature }: { post: Post | null; feature: boolean }) {
   return (
-    <article className="relative flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-bg transition-colors hover:border-fg">
+    <article className="post-card relative flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-bg transition-colors hover:border-fg">
       {feature && (
         <div className="relative aspect-[16/9] border-b border-line bg-line/40">
           {post?.image ? (
@@ -34,7 +35,7 @@ function PostCard({ post, feature }: { post: Post | null; feature: boolean }) {
       <div className="flex flex-1 flex-col p-5 md:p-7">
         {post && <p className="label text-mute">{meta(post)}</p>}
         <h3
-          className={`font-display leading-[1.05] font-bold tracking-[-0.02em] ${feature ? "text-[clamp(1.75rem,3vw,2.5rem)]" : "text-[clamp(1.375rem,2vw,1.75rem)]"} ${post ? "mt-3" : ""}`}
+          className={`font-display leading-[1.05] font-bold tracking-[-0.02em] ${feature ? "text-[clamp(1.625rem,2.1vw,2.125rem)]" : "text-[clamp(1.25rem,1.5vw,1.5rem)]"} ${post ? "mt-3" : ""}`}
         >
           {post ? post.title : <Rich text={writing.placeholder.title} />}
         </h3>
@@ -76,10 +77,10 @@ export async function Writing() {
   const [first, ...rest] = posts;
 
   return (
-    <section id={writing.id} aria-labelledby="writing-title" className="wrap py-[var(--section)]">
+    <Frame id={writing.id} titleId="writing-title" tone="paper" place="right" className="wrap py-[var(--section)]">
       <div className="grid-12 gap-y-6">
         <div className="col-span-12 lg:col-span-8">
-          <SectionTitle num="05" id="writing-title">
+          <SectionTitle id="writing-title">
             {writing.heading}
           </SectionTitle>
           <p className="mt-6 max-w-[34em] text-lg">{posts.length ? writing.intro : writing.unavailable}</p>
@@ -110,6 +111,6 @@ export async function Writing() {
           ))}
         </ul>
       )}
-    </section>
+    </Frame>
   );
 }

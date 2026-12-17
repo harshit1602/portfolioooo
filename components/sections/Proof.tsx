@@ -1,20 +1,22 @@
 import { proof } from "@/content/content";
-import { SectionHead } from "@/components/ui/SectionHead";
+import { Frame } from "@/components/file/Frame";
 import { ProofMotion } from "./ProofMotion";
 
 /**
  * Five numbers. On large screens the section holds still while they travel sideways across it, each one
- * nearly as tall as the screen, and the last panel hands over to the case files. On small screens, and
+ * nearly as tall as the frame, and the last panel hands over to the case files. On small screens, and
  * with reduced motion, they are plain rows divided by hairlines.
  */
 export function Proof() {
   return (
-    <section id={proof.id} aria-labelledby="proof-title" className="proof">
-      <div className="proof-pin">
-        <div className="wrap">
-          <SectionHead num="01" label={proof.heading} note={proof.note} id="proof-title" />
-        </div>
+    <Frame id={proof.id} titleId="proof-title" note={proof.note} pinned className="proof">
+      <div className="wrap">
+        <h2 id="proof-title" className="label font-normal! text-mute">
+          {proof.heading}
+        </h2>
+      </div>
 
+      <div className="proof-view">
         <div className="proof-track">
           <ol className="proof-list">
             {proof.items.map((item) => (
@@ -34,6 +36,6 @@ export function Proof() {
         </div>
       </div>
       <ProofMotion />
-    </section>
+    </Frame>
   );
 }

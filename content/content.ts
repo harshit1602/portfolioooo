@@ -74,7 +74,8 @@ export const hero = {
     layers: 48,
     frames: { name: "Name", portrait: "Portrait", intro: "Intro", actions: "Buttons" },
   },
-  primaryCta: "Send me a messy idea",
+  /** The Share button of the design file, and the one ask of the whole page */
+  primaryCta: "Share a messy idea",
   secondaryCta: "See what I’ve built",
   status: [
     { label: "Now", text: "PGDM, IMT Ghaziabad (2026 to 2028)." },
@@ -521,7 +522,50 @@ export const closing = {
   } satisfies ClassNote,
 };
 
-/** The pin beside a section number, and the note it opens. */
+/** A case file's place on the page, for links straight to it */
+export const caseId = (title: string) => title.toLowerCase();
+
+/** The page as a design file: its name, the panel, the statuses a frame goes through, and whose cursors are in it. */
+export const file = {
+  name: "Portfolio",
+  layers: "Layers",
+  statuses: ["Draft", "In review", "Ready for dev", "Shipped"],
+  shipped: "shipped",
+  you: "You",
+  owner: "Harshit",
+} as const;
+
+/** `board` marks the sections drawn as a FigJam board; the rest are frames */
+type FrameInfo = { id: string; name: string; board?: boolean; children?: { id: string; name: string }[] };
+
+/** Every section in page order. The tags, the layers panel, the top bar and /report take names and numbers from here. */
+export const frames: FrameInfo[] = [
+  { id: hero.id, name: "Hero" },
+  { id: proof.id, name: "Proof" },
+  {
+    id: cases.id,
+    name: cases.label,
+    board: true,
+    children: [cases.quibble, cases.sitesforux, cases.uniflik].map(({ title }) => ({ id: caseId(title), name: title })),
+  },
+  { id: experience.id, name: "Experience" },
+  { id: outside.id, name: "Off the clock" },
+  { id: writing.id, name: "Writing" },
+  { id: segments.id, name: "Who it’s for", board: true },
+  { id: value.id, name: "Working with me", board: true },
+  { id: map.id, name: "Positioning", board: true },
+  { id: scan.id, name: "Honest scan", board: true },
+  { id: story.id, name: "Story" },
+  { id: closing.id, name: "Contact" },
+];
+
+/** A section's number (the hero is 00) and name */
+export function frameLabel(id: string) {
+  const index = frames.findIndex((f) => f.id === id);
+  return { num: String(index).padStart(2, "0"), name: frames[index]?.name ?? "" };
+}
+
+/** The pin on a frame, and the note it opens. */
 export const classNotes = { from: "From marketing class", all: "See every concept I used" };
 
 export const report = {
@@ -536,18 +580,11 @@ export const report = {
   ],
   columns: ["Concept", "Where", "How I used it"] as const,
   back: "Back to the page",
-  /* In page order. Section numbers match the numbers shown on the page. */
-  rows: [
-    { id: hero.id, section: "Hero", note: hero.note },
-    { id: proof.id, section: `01 ${proof.heading}`, note: proof.note },
-    { id: cases.id, section: `02 ${cases.heading}`, note: cases.note },
-    { id: segments.id, section: `06 ${segments.heading}`, note: segments.note },
-    { id: value.id, section: `07 ${value.heading}`, note: value.note },
-    { id: map.id, section: `08 ${map.heading}`, note: map.note },
-    { id: scan.id, section: `09 ${scan.heading}`, note: scan.note },
-    { id: story.id, section: `10 ${story.heading}`, note: story.note },
-    { id: closing.id, section: "11 Closing", note: closing.note },
-  ],
+  /* In page order */
+  rows: [hero, proof, cases, segments, value, map, scan, story, closing].map(({ id, note }) => {
+    const { num, name } = frameLabel(id);
+    return { id, note, section: `${num} ${name}` };
+  }),
 };
 
 export const notFound = {

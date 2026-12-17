@@ -8,7 +8,7 @@ const { sitesforux } = cases;
 export function SitesCase({ index }: { index: string }) {
   const titleId = `case-${index}`;
   return (
-    <CaseShell titleId={titleId} fill>
+    <CaseShell title={sitesforux.title} titleId={titleId} fill>
       <div className="grid-12 gap-y-6 lg:items-end">
         <div className="col-span-12 lg:col-span-4">
           <h3 id={titleId} className={caseTitle}>

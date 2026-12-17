@@ -3,7 +3,8 @@ import type { Icon } from "@phosphor-icons/react";
 import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/ssr/LinkedinLogo";
 import { MediumLogoIcon } from "@phosphor-icons/react/dist/ssr/MediumLogo";
 import { closing, hero, links } from "@/content/content";
-import { SectionHead } from "@/components/ui/SectionHead";
+import { Frame } from "@/components/file/Frame";
+import { OwnerCursor } from "@/components/file/OwnerCursor";
 import { IdeaTrigger } from "@/components/idea/IdeaTrigger";
 import { TodoChip } from "@/components/ui/TodoChip";
 import { ClosingMotion } from "./ClosingMotion";
@@ -21,11 +22,10 @@ function OutLink({ href, label, icon: Glyph }: { href: string; label: string; ic
 export function Closing() {
   const { buttons } = closing;
   return (
-    <section id={closing.id} aria-labelledby="closing-title" className="wrap pt-[var(--section)] pb-16 md:pb-24">
-      <SectionHead num="11" note={closing.note} />
+    <Frame id={closing.id} titleId="closing-title" note={closing.note} className="wrap pt-[var(--section)] pb-16 md:pb-24">
       <h2
         id="closing-title"
-        className="closing-title mt-8 font-display text-[clamp(3.5rem,10.5vw,10rem)] leading-[0.94] font-extrabold tracking-[-0.045em]"
+        className="closing-title font-display text-[clamp(3.5rem,7.2vw,7.25rem)] leading-[0.94] font-extrabold tracking-[-0.045em]"
       >
         {closing.headline}
       </h2>
@@ -33,7 +33,10 @@ export function Closing() {
       <div className="grid-12 mt-12 gap-y-10 md:mt-16">
         <p className="col-span-12 max-w-[32em] text-[clamp(1.125rem,1.5vw,1.3rem)] md:col-span-6">{closing.line}</p>
         <div className="col-span-12 flex flex-wrap items-center gap-3 md:col-span-6 md:justify-end md:self-end">
-          <IdeaTrigger data-magnetic="">{hero.primaryCta}</IdeaTrigger>
+          <span className="relative">
+            <IdeaTrigger data-magnetic="">{hero.primaryCta}</IdeaTrigger>
+            <OwnerCursor className="top-[62%] left-[58%]" />
+          </span>
           {links.email ? (
             <a href={`mailto:${links.email}`} className="btn btn-line" data-cursor="mail">
               {buttons.email}
@@ -58,6 +61,6 @@ export function Closing() {
         </li>
       </ul>
       <ClosingMotion />
-    </section>
+    </Frame>
   );
 }

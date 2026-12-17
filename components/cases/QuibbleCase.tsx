@@ -17,7 +17,7 @@ function Half({ id, meta, visual, className = "" }: HalfProps) {
     <section aria-labelledby={id} className={`flex flex-col gap-8 py-10 lg:gap-6 lg:pt-7 lg:pb-0 ${className}`}>
       <div>
         <p className="label text-mute">{meta.role}</p>
-        <h4 id={id} className="mt-3 font-display text-[clamp(1.6rem,2.4vw,2.25rem)] leading-[1.02] font-bold tracking-[-0.025em]">
+        <h4 id={id} className="mt-3 font-display text-[clamp(1.5rem,1.9vw,2rem)] leading-[1.02] font-bold tracking-[-0.025em]">
           {meta.title}
         </h4>
         <p className={`mt-4 ${caseOutcome}`}>{meta.outcome}</p>
@@ -32,7 +32,7 @@ function Half({ id, meta, visual, className = "" }: HalfProps) {
 export function QuibbleCase({ index }: { index: string }) {
   const titleId = `case-${index}`;
   return (
-    <CaseShell titleId={titleId}>
+    <CaseShell title={quibble.title} titleId={titleId}>
       <div className="grid-12 gap-y-8">
         <h3 id={titleId} className={`col-span-12 lg:col-span-7 lg:self-end ${caseTitle}`}>
           {quibble.title}

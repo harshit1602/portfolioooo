@@ -209,7 +209,7 @@ export function FigmaScene() {
             <span key={d} className="fig-day" data-on={d < day || undefined} />
           ))}
         </div>
-        <ol className="label mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1">
+        <ol className="label mt-3 flex flex-wrap justify-between gap-x-2 gap-y-1 tracking-[0.04em]!">
           {canvas.stages.map((s, i) => (
             <li key={s} className="fig-stage" data-on={i === now.stage || undefined}>
               {s}

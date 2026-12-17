@@ -6,10 +6,10 @@ Checked on 9 December 2026 against section 8 (anti-generic rules) and section 9 
 
 | Rule | Result | How it was checked |
 | --- | --- | --- |
-| No purple or blue gradients | Pass | The only gradients are the dots of the background grid. Colours are ink, paper, signal, mute, and rust (the design-file marks in the hero intro and the Uniflik scene). |
-| No glow | Pass | No `box-shadow` or `drop-shadow`. The only `text-shadow` draws the 1px outline on the marquee and the case numbers. |
+| No purple or blue gradients | Pass | The only gradients are the dots of the background grid. Colours are ink, paper, the canvas grey, signal, mute, butter and peach on the sticky notes, and rust (the design-file marks: the visitor's cursor, selections, the hero intro and the Uniflik scene). |
+| No glow | Pass | The only soft shadows are the dark ones under the sticky notes and the layers panel, which lift them off the canvas. The other shadows draw 1px outlines. |
 | No glassmorphism | Pass | No `backdrop-filter` or blur. Every surface is a flat colour. |
-| No identical rounded card grids | Pass | Radius is 4px at most. Sections alternate rows, quadrants, a timeline, a map, stacked panels and a specimen. |
+| No identical rounded card grids | Pass | Sections alternate numbers, stacked panels, a timeline, hanging passes, posts, sticky notes, a flow with arrows and a map. |
 | No icon-in-a-circle feature blocks | Pass | No icon library is installed. The only drawn marks are the hero arrow and the map. |
 | No emoji | Pass | A Unicode scan of `app`, `components`, `lib` and `content` finds none. |
 | No "Hi, I'm Harshit" | Pass | The headline is the doc's. "I'm Harshit." opens the sub line, as the doc has it. |
@@ -25,17 +25,17 @@ Motion by section:
 | Section | Motion |
 | --- | --- |
 | Hero | Letters scatter then snap once the display font has loaded (at most 1.5 s), a cursor clicks the pill, and the letters loosen near the pointer. The section builds itself like a shared design file: twelve agent cursors fly in and huddle, drag guides along the layout, drag labelled frames with live sizes over the name, portrait, intro and buttons, type the name, scan in the portrait and drop in the intro and buttons, then leave while the status pill counts layers and settles on "Open to". About 4.5 s, using the browser's own animation API (no library). Skipped with reduced motion, where everything shows at once; if the script never runs, the hero shows after 8 s. The cursor tags then drift slowly. |
-| Proof | On large screens the section holds still and the scroll moves the numbers sideways, each nearly as tall as the screen. On phones, and with reduced motion, they are rows. Each number wipes in and counts up. |
-| Case files | Panels stack and scale; titles rise out of a mask; each visual runs while on screen (a tour of the QuibbleAI screens that moves in on each one and holds under the pointer, a scrolling site, a design file going from loose parts to handoff). The booking is a phone call the visitor picks up: the agent's lines are short clips that play only after that click, and the wave follows their volume. |
+| Proof | On large screens the frame holds still on the canvas and the scroll moves the numbers sideways, each about half as tall as the screen. On phones, and with reduced motion, they are rows. Each number wipes in and counts up. |
+| Case files | Each case is a frame on the board; they stack, and the covered one shrinks and fades; titles rise out of a mask; each visual runs while on screen (a tour of the QuibbleAI screens that moves in on each one and holds under the pointer, a scrolling site, a design file going from loose parts to handoff). The booking is a phone call the visitor picks up: the agent's lines are short clips that play only after that click, and the wave follows their volume. |
 | Experience | The line draws itself and each stop lights up. |
 | Off the clock | An endless row of photos, each in its own shape, bent into a curved wall: they turn and come closer towards the edges. It pauses on hover or focus, and the photo under the pointer faces you and leans with it. The roles are event passes that swing once when they come into view, and on hover. The interests move too: the One Piece mural pans on hover, routes cross a dotted map, a car laps a 44 and a target waits to be hit. With reduced motion the row stands still and scrolls sideways. |
 | What I write about | None, apart from a hover border on each post. |
-| Working with me | None. A static bento grid; tile borders brighten on hover. |
-| Sound familiar? | None, apart from a hover mark. |
+| Working with me | A flow on a board: a note, an arrow, a box. Each row can be dragged with a mouse. |
+| Sound familiar? | Three sticky notes, which can be dragged with a mouse. |
 | Positioning | The dot travels along a curve. |
-| Scan | Hover only. |
+| Scan | Four sticky notes, which can be dragged with a mouse. |
 | Story | The pull quote lights up word by word with the scroll. |
-| Whole page | The background is a dot grid that lights up around the pointer (`components/ui/LitDots.tsx`). With reduced motion the dots stay still. |
+| Whole page | A design file: frames and boards on a light dotted canvas. The frame being read is outlined, and each one moves from Draft to In review, Ready for dev and Shipped as it is read. The visitor's cursor is named "You" and draws a selection box with a size around cards; Harshit's cursor turns up by the case files heading, drags the dot on the map and points at the last button. The canvas dots light up around the pointer (`components/ui/LitDots.tsx`). With reduced motion the dots stay still. |
 | Closing | The headline wipes up. |
 
 With reduced motion, everything shows in its final state.

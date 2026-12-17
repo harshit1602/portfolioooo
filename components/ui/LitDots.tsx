@@ -3,13 +3,13 @@
 import { useEffect, useRef } from "react";
 import { hasFinePointer, prefersReducedMotion, whenInteractive } from "@/lib/motion";
 
-/** Distance between the dots of the page background (--dot-gap in globals.css) */
+/** Distance between the dots of the canvas (--dot-gap in globals.css) */
 const GAP = 28;
 const REACH = 150;
 const SIZE = REACH * 2;
 
 /**
- * Lights up the dots of the page background around the pointer. One small canvas behind the content
+ * Lights up the dots of the canvas around the pointer. One small drawing layer behind the frames
  * follows the pointer about; the dots it draws sit exactly on the background's own.
  */
 export function LitDots() {
@@ -17,15 +17,15 @@ export function LitDots() {
 
   useEffect(() => {
     const canvas = ref.current;
-    const main = canvas?.parentElement;
+    const board = canvas?.parentElement;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !main || !ctx || prefersReducedMotion() || !hasFinePointer()) return;
+    if (!canvas || !board || !ctx || prefersReducedMotion() || !hasFinePointer()) return;
 
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = canvas.height = SIZE * ratio;
     canvas.style.width = canvas.style.height = `${SIZE}px`;
     ctx.scale(ratio, ratio);
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--signal").trim();
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--rust").trim();
 
     const mouse = { x: 0, y: 0, on: 0 }; // where the pointer is on the screen
     const light = { x: 0, y: 0, on: 0 }; // where the light is on the page, a little behind it
@@ -35,7 +35,7 @@ export function LitDots() {
     const draw = (now: number) => {
       const ease = 1 - Math.exp(-Math.min(0.05, (now - time) / 1000 || 0.016) * 12);
       time = now;
-      const box = main.getBoundingClientRect();
+      const box = board.getBoundingClientRect();
       const x = mouse.x - box.left;
       const y = mouse.y - box.top;
       if (light.on < 0.01) {
@@ -51,11 +51,9 @@ export function LitDots() {
       const top = Math.round(Math.max(0, Math.min(box.height - SIZE, light.y - REACH)));
       canvas.style.transform = `translate(${left}px, ${top}px)`;
 
-      /* The background's dots are counted from the top of the page, not of main */
-      const shift = (box.top + window.scrollY) % GAP;
-      const first = (from: number) => Math.ceil(from / GAP - 0.5) * GAP + GAP / 2 - from;
+            const first = (from: number) => Math.ceil(from / GAP - 0.5) * GAP + GAP / 2 - from;
       ctx.clearRect(0, 0, SIZE, SIZE);
-      for (let dy = first(top + shift); dy < SIZE; dy += GAP) {
+      for (let dy = first(top); dy < SIZE; dy += GAP) {
         for (let dx = first(left); dx < SIZE; dx += GAP) {
           const near = 1 - Math.hypot(left + dx - light.x, top + dy - light.y) / REACH;
           if (near <= 0) continue;

@@ -1,4 +1,5 @@
 import { experience } from "@/content/content";
+import { Frame } from "@/components/file/Frame";
 import { ExperienceMotion } from "./ExperienceMotion";
 
 /**
@@ -7,17 +8,14 @@ import { ExperienceMotion } from "./ExperienceMotion";
  */
 export function Experience() {
   return (
-    <section id={experience.id} aria-labelledby="experience-title" className="on-paper dots py-[var(--section)]">
+    <Frame id={experience.id} titleId="experience-title" tone="paper" place="left" className="dots py-[var(--section)]">
       <div className="wrap grid-12 gap-y-14">
         <div className="col-span-12 lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+56px)]">
-            <div className="label flex gap-4">
-              <span className="bg-signal px-1 text-ink">03</span>
-              <h2 id="experience-title" className="label text-mute">
-                {experience.heading}
-              </h2>
-            </div>
-            <p className="mt-8 max-w-[12em] font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.03em]">
+            <h2 id="experience-title" className="label font-normal! text-mute">
+              {experience.heading}
+            </h2>
+            <p className="mt-8 max-w-[12em] font-display text-[clamp(2.5rem,3.8vw,3.75rem)] leading-[0.95] font-bold tracking-[-0.03em]">
               {experience.statement}
             </p>
           </div>
@@ -35,7 +33,7 @@ export function Experience() {
                   {n.when}
                   {n.note && <span className="ml-4 text-fg">{n.note}</span>}
                 </p>
-                <h3 className="tl-title mt-2 font-display text-[clamp(1.75rem,2.8vw,2.5rem)] leading-[1.02] font-bold tracking-[-0.02em]">
+                <h3 className="tl-title mt-2 font-display text-[clamp(1.625rem,2vw,2rem)] leading-[1.02] font-bold tracking-[-0.02em]">
                   {n.title}
                 </h3>
                 <p className="tl-lines mt-4 max-w-[34em] text-[1.0625rem] leading-[1.55]">{n.text}</p>
@@ -46,6 +44,6 @@ export function Experience() {
       </div>
 
       <ExperienceMotion />
-    </section>
+    </Frame>
   );
 }

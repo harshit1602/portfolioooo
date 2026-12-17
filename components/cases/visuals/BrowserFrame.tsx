@@ -56,7 +56,8 @@ export function BrowserFrame({ className = "" }: { className?: string }) {
           title={`${title} live preview`}
           loading="lazy"
           tabIndex={browsing ? 0 : -1}
-          className="absolute inset-0 size-full"
+          /* Large screens: drawn at 125% and scaled back, so the site keeps its desktop layout */
+          className="absolute inset-0 size-full lg:size-[125%] lg:origin-top-left lg:scale-80"
         />
         {!browsing && (
           <button type="button" onClick={browse} data-cursor="open" className="absolute inset-0 flex items-end p-4 md:justify-center md:pb-5">

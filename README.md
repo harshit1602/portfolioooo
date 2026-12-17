@@ -1,6 +1,6 @@
 # Harshit Goyal | I build products
 
-A one-page portfolio for Harshit Goyal (PGDM, IMT Ghaziabad). Small pins beside the section numbers name the marketing class concept each section uses, and `/report` lists them all.
+A one-page portfolio for Harshit Goyal (PGDM, IMT Ghaziabad), laid out like a design file: every section is a frame with a name and a status on a light, dotted canvas, and large screens get a layers panel that floats on it. Finished work sits in solid frames; the sections that think out loud are boards with sticky notes you can drag. Small pins on the frames name the marketing class concept each section uses, and `/report` lists them all.
 
 ## Run it
 
@@ -27,6 +27,7 @@ Every word on the site is in `content/content.ts`, copied from `content.md`, whi
 - Links (email, LinkedIn, Medium, SitesforUX) are in the `links` object at the top of the file.
 - The Writing section reads your latest posts from the Medium feed of `links.medium` (`lib/medium.ts`), and refreshes every 6 hours.
 - Off the clock photos: drop any image into `public/outside/` and it shows up in its own shape. Name it `4-what-it-shows.jpg`: the number sets the order and the rest is read out by screen readers. An `.mp4` with the same name as a photo plays silently over it. Roles and interests are in `outside` in `content/content.ts`. Add `public/one-piece.jpg` and the anime tile shows it instead of the drawing.
+- Sections: to add, rename or reorder one, change `frames` in `content/content.ts` and the order in `app/page.tsx`. Numbers, the layers panel and `/report` follow.
 - Replace `public/cv.pdf` with the real CV, keeping the same file name.
 - The hero photo is `public/harshit.jpg`. To swap it, replace the file, or change `hero.photo.src`. `hero.photo.focus` moves the crop (for example `"50% 30%"` shows more of the top).
 - Everything still to fill in is listed in [TODO.md](TODO.md).
@@ -38,11 +39,12 @@ Every word on the site is in `content/content.ts`, copied from `content.md`, whi
 app/              layout (fonts, metadata, JSON-LD), page, /report, 404, OG image, sitemap, robots
 components/
   hero/           headline intro, marquee
+  file/           the design file: frames, statuses, layers panel, named cursors, selection box, sticky notes
   cases/          Case files panels and their visuals
   experience/     timeline
   sections/       every other section, each with its own motion file where it moves
   nav/ idea/ ui/  nav bar, footer, messy idea panel, small shared pieces
-  motion/         smooth scroll, custom cursor, magnetic buttons
+  motion/         smooth scroll, the visitor's "You" cursor, magnetic buttons
 content/content.ts  all copy and links
 lib/              fonts, motion loader, in-view hook
 ```

@@ -4,6 +4,7 @@
 :root {
   --ink: #0c0c0d;
   --paper: #f3efe6;
+  --canvas: #dfdbd0; /* behind the frames */
   --signal: #c8ff2e;
   --mute: #8b8b85;
   --rust: #ff5a1f;
@@ -17,21 +18,43 @@
   --margin: clamp(20px, 4vw, 48px);
   --maxw: 1280px;
   --nav-h: 56px;
-  --section: clamp(88px, 10vw, 140px);
+  --section: clamp(56px, 6.5vw, 96px);
+  --frame-gap: clamp(56px, 6vw, 88px);
+  --heading: clamp(2.5rem, 7vw, 6rem); /* section headings */
   --dot-gap: 28px;
   --dot: rgb(139 139 133 / 0.28);
+  --focus: var(--signal);
+  --pin: var(--signal); /* outline of the marketing class pins */
 
   color-scheme: dark;
 }
 
-.on-paper {
+/* Light surfaces: paper, the canvas below the hero, and the boards on it */
+.on-paper,
+.file,
+.on-board {
   --bg: var(--paper);
   --fg: var(--ink);
   --fg-mute: #5c5a54;
   --line: rgb(12 12 13 / 0.16);
   --dot: rgb(12 12 13 / 0.16);
-  background: var(--bg);
+  --focus: var(--ink);
+  --pin: var(--ink);
   color: var(--fg);
+}
+.on-ink {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --fg-mute: var(--mute);
+  --line: rgb(139 139 133 / 0.2);
+  --dot: rgb(139 139 133 / 0.28);
+  --focus: var(--signal);
+  --pin: var(--signal);
+  color: var(--fg);
+}
+.on-paper,
+.on-ink {
+  background: var(--bg);
 }
 
 @theme inline {
@@ -49,7 +72,7 @@
   --font-sans: var(--nf-sans), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--nf-mono), ui-monospace, Menlo, monospace;
 
-  --text-section: clamp(2.5rem, 7vw, 6rem);
+  --text-section: var(--heading);
   --text-section--line-height: 0.95;
   --text-section--letter-spacing: -0.03em;
 }
@@ -100,7 +123,7 @@
 /* Base */
 
 html {
-  scroll-padding-top: calc(var(--nav-h) + 24px);
+  scroll-padding-top: calc(var(--nav-h) + 16px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -133,11 +156,8 @@ h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
-}
-.on-paper :focus-visible {
-  outline-color: var(--ink);
 }
 
 .skip-link {
@@ -258,13 +278,20 @@ h3 {
   min-height: 40px;
   text-align: left;
 }
+/* Phones: small enough for the longest concept to stay on one line */
+@media (max-width: 639px) {
+  .class-pin-btn {
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+  }
+}
 .class-pin-mark {
   display: grid;
   flex: none;
   place-items: center;
   width: 20px;
   height: 20px;
-  border: 1px solid var(--signal);
+  border: 1px solid var(--pin);
   border-radius: 50% 50% 50% 0;
   transition: background-color 150ms, transform 150ms;
 }
@@ -275,7 +302,7 @@ h3 {
   grid-area: 1 / 1;
   width: 8px;
   height: 1.5px;
-  background: var(--signal);
+  background: var(--pin);
   transition: background-color 150ms, transform 150ms;
 }
 .class-pin-mark::after {
@@ -307,7 +334,7 @@ h3 {
     background: var(--ink);
   }
   .class-pin-btn:hover .class-pin-name {
-    border-color: var(--signal);
+    border-color: var(--pin);
   }
 }
 .class-note {
@@ -317,6 +344,7 @@ h3 {
   left: 0;
   width: min(24rem, 100vw - 2 * var(--margin));
   padding: 20px;
+  border: 1px solid var(--line);
   border-radius: 0 4px 4px 4px;
 }
 .class-note:not([hidden]) {
@@ -335,10 +363,11 @@ h3 {
   }
 }
 
-/* The page as a design canvas: a dot grid on every dark surface and on the paper timeline. LitDots
-   lights up the ones around the pointer; its GAP matches --dot-gap. */
+/* A dot grid on the canvas and in some of the frames. LitDots lights up the canvas's around the pointer;
+   its GAP matches --dot-gap. */
 
 body,
+.file,
 .dots,
 .case-inner {
   background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
@@ -350,6 +379,390 @@ body,
   top: 0;
   left: 0;
   pointer-events: none;
+}
+
+/* The page as a design file (components/file). Below the hero the sections are frames on the canvas, with
+   the layers panel floating beside them from 1280px up. */
+
+.file {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--canvas);
+}
+.file-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--frame-gap);
+  padding-block: calc(var(--frame-gap) * 0.75) var(--frame-gap);
+}
+.frame-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  min-height: 40px;
+  margin-bottom: 8px;
+  padding-inline: var(--margin);
+}
+.frame-tag {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+.frame-num {
+  color: var(--fg-mute);
+}
+.frame-body {
+  position: relative;
+  border-block: 1px solid var(--line);
+}
+/* The frame fills the canvas; only its content keeps to the page width */
+.frame-body.wrap {
+  max-width: none;
+  padding-inline: max(var(--margin), calc((100% - var(--maxw)) / 2));
+}
+/* A board: rounded and see-through, so the canvas and its lit dots show */
+.on-board {
+  background: rgb(255 255 255 / 0.36);
+}
+@media (min-width: 1024px) {
+  /* Zoomed out a little: smaller frames and type than the screen could take, with canvas on every side */
+  .file {
+    --margin: 40px;
+    --section: clamp(48px, 4.6vw, 72px);
+    --frame-gap: clamp(72px, 6.5vw, 112px);
+    --heading: clamp(2.5rem, 4.4vw, 4.25rem);
+    font-size: 1rem;
+  }
+  .file-canvas {
+    padding-inline: 40px;
+  }
+  .frame {
+    width: 100%;
+    max-width: 1200px;
+    justify-self: center;
+  }
+  .frame-bar {
+    padding-inline: 0;
+  }
+  .frame-body {
+    border-inline: 1px solid var(--line);
+  }
+  .on-board {
+    border: 1.5px solid rgb(12 12 13 / 0.3);
+    border-radius: 20px;
+  }
+}
+/* Room to spare: some frames are narrower and sit to one side, as they would in a real file */
+@media (min-width: 1440px) {
+  .frame[data-place] {
+    width: 92%;
+  }
+  .frame[data-place="left"] {
+    justify-self: start;
+  }
+  .frame[data-place="right"] {
+    justify-self: end;
+  }
+  .file-canvas {
+    padding-inline: 48px 64px;
+  }
+}
+/* A frame that holds still while the page scrolls through it. The section keeps the full height. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .js .frame-pinned {
+    height: 420svh;
+  }
+  .js .frame-pinned .frame-in {
+    position: sticky;
+    top: calc(var(--nav-h) + 16px);
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--nav-h) - 56px);
+  }
+  .js .frame-pinned .frame-body {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+/* The outline and the four corner handles of the frame being read */
+.frame-edge,
+.selection {
+  --handle: linear-gradient(var(--rust), var(--rust));
+  pointer-events: none;
+  background:
+    var(--handle) 0 0,
+    var(--handle) 100% 0,
+    var(--handle) 0 100%,
+    var(--handle) 100% 100%;
+  background-size: 8px 8px;
+  background-repeat: no-repeat;
+}
+.frame-edge {
+  position: absolute;
+  z-index: 4;
+  inset: -4px;
+  opacity: 0;
+  outline: 1px solid var(--rust);
+  outline-offset: -4px;
+  transition: opacity 200ms linear;
+}
+@media (max-width: 1023.98px) {
+  .frame-edge {
+    display: none;
+  }
+}
+.frame:has(.status[data-current]) .frame-edge {
+  opacity: 1;
+}
+
+/* What the pointer is on (SelectionBox.tsx) */
+.selection {
+  position: absolute;
+  z-index: 6;
+  top: -4px;
+  left: -4px;
+  box-sizing: content-box;
+  padding: 4px;
+  opacity: 0;
+  outline: 1px solid var(--rust);
+  outline-offset: -4px;
+}
+.selection[data-on] {
+  opacity: 1;
+}
+.selection-size {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--rust);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Draft, in review, ready for dev, shipped. It needs the script, so without it there are none. */
+.status {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-mute);
+}
+.js .status {
+  display: inline-flex;
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transition: background-color 200ms linear;
+}
+.status[data-stage="1"] {
+  color: var(--rust);
+}
+.status[data-stage="2"] {
+  color: var(--fg);
+}
+.status[data-stage="3"] {
+  color: var(--signal);
+}
+.status[data-stage="2"] .status-dot,
+.status[data-stage="3"] .status-dot {
+  background: currentColor;
+}
+/* On light surfaces the text stays dark and only the dot is coloured */
+.layers .status[data-stage="3"] .status-dot {
+  border: 1px solid var(--ink);
+  background: var(--signal);
+}
+.frame-tag .status:not([data-stage="0"]) {
+  color: var(--fg);
+}
+.frame-tag .status[data-stage="1"] .status-dot {
+  background: var(--rust);
+}
+.frame-tag .status[data-stage="3"] {
+  margin-block: -3px;
+  padding: 3px 8px;
+  background: var(--signal);
+}
+
+/* Layers panel: a card that floats on the canvas */
+.layers {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .file {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .file-canvas {
+    padding-left: 24px;
+  }
+  .layers {
+    position: sticky;
+    z-index: 10;
+    top: calc(var(--nav-h) + 16px);
+    display: flex;
+    flex-direction: column;
+    width: 212px;
+    max-height: calc(100svh - var(--nav-h) - 32px);
+    margin: 16px 0 16px 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 18px 24px -20px rgb(12 12 13 / 0.5);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+}
+@media (min-width: 1440px) {
+  .layers {
+    width: 236px;
+  }
+}
+.layers-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.layers-face {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--rust);
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.layers-list {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  color: color-mix(in oklab, var(--fg) 78%, transparent);
+  transition: background-color 120ms linear;
+}
+.layer > svg {
+  flex: none;
+}
+.layer:hover {
+  background: color-mix(in oklab, var(--fg) 7%, transparent);
+  color: var(--fg);
+}
+.layer:focus-visible {
+  outline-offset: -2px;
+}
+.layer[aria-current] {
+  background: color-mix(in oklab, var(--rust) 20%, transparent);
+  color: var(--fg);
+  font-weight: 600;
+}
+/* The cases hang from a line under their board's icon */
+.layers-children {
+  margin-left: 15px;
+  padding-left: 9px;
+  border-left: 1px solid color-mix(in oklab, var(--fg) 22%, transparent);
+}
+.layers-children .layer {
+  min-height: 27px;
+}
+.layers-children .layer[aria-current] {
+  background: none;
+  color: var(--fg);
+}
+/* Short windows drop the second level, so the list still fits */
+@media (max-height: 680px) {
+  .layers-children {
+    display: none;
+  }
+}
+.layers-foot {
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+.layers-count {
+  display: flex;
+  gap: 3px;
+}
+.layers-count i {
+  flex: 1;
+  height: 6px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--fg) 14%, transparent);
+  transition: background-color 250ms linear;
+}
+.layers-count i[data-stage="1"] {
+  background: var(--rust);
+}
+.layers-count i[data-stage="2"] {
+  background: var(--ink);
+}
+.layers-count i[data-stage="3"] {
+  background: var(--signal);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.layers-link {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+.layers-link:hover {
+  background: color-mix(in oklab, var(--fg) 9%, transparent);
+}
+
+/* The middle of the top bar: links, then the frame being read once the layers panel is there */
+.nav-middle {
+  display: none;
+}
+.nav-crumb {
+  display: none;
+  align-items: center;
+  gap: 0.6em;
+  white-space: nowrap;
+}
+.nav-crumb .status {
+  margin-left: 10px;
+}
+@media (min-width: 1024px) {
+  .nav-middle {
+    display: block;
+  }
+}
+@media (min-width: 1280px) {
+  .nav-middle[data-past] .nav-links {
+    display: none;
+  }
+  .nav-middle[data-past] .nav-crumb {
+    display: flex;
+  }
 }
 
 /* Scroll progress: CSS only, where scroll driven animations are supported */
@@ -388,45 +801,66 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Custom cursor, desktop only */
+/* Named cursors (components/file/CursorTag.tsx). The visitor's is rust, like everything they select;
+   Harshit's is lime. */
 
+.cursor-arrow {
+  width: 15px;
+  flex: none;
+  fill: var(--c);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.cursor-name {
+  margin: 15px 0 0 -2px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--c);
+  color: var(--t);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.owner-cursor {
+  --c: var(--signal);
+  --t: var(--ink);
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  transition:
+    transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s,
+    opacity 0.3s linear 0.3s;
+}
+.owner-cursor:not([data-seen]) {
+  opacity: 0;
+  transform: translate(-120px, 70px);
+}
+/* No room for its name on the small map */
+@media (max-width: 767px) {
+  #map-cursor {
+    display: none;
+  }
+}
+
+/* The visitor's, desktop only */
 .cursor {
+  --c: var(--rust);
+  --t: var(--ink);
+  display: flex;
+  align-items: flex-start;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 70;
   pointer-events: none;
   opacity: 0;
-}
-.cursor-dot {
-  position: absolute;
-  top: -5px;
-  left: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--signal);
-}
-.cursor-bubble {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--signal);
-  transform: scale(0);
-  transform-origin: 0 0;
-}
-.cursor-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
-  white-space: nowrap;
 }
 html.has-cursor,
 html.has-cursor * {
@@ -1039,37 +1473,35 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
   letter-spacing: -0.03em;
 }
 
-/* Large screens: the section is four screens tall, its content sticks, and ProofMotion moves the track
+/* Large screens: the frame is pinned (.frame-pinned) and ProofMotion moves the track
    sideways. The numbers alternate between the top and the bottom of the screen. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .js .proof {
-    height: 420svh;
-    padding-block: 0;
-  }
-  .js .proof-pin {
-    position: sticky;
-    top: var(--nav-h);
     display: flex;
     flex-direction: column;
-    height: calc(100svh - var(--nav-h));
-    padding-block: 40px 48px;
+    padding-block: 32px 36px;
+  }
+  .js .proof-view {
+    display: flex;
+    flex: 1;
+    min-height: 0;
     overflow: clip;
   }
   .js .proof-track {
     display: flex;
     flex: 1;
     align-items: stretch;
-    gap: 11vw;
+    gap: 8vw;
     width: max-content;
     max-width: none;
     margin: 0;
     min-height: 0;
-    padding-inline: max(var(--margin), calc((100vw - var(--maxw)) / 2)) 12vw;
+    padding-inline: var(--margin) 9vw;
     will-change: transform;
   }
   .js .proof-list {
     display: flex;
-    gap: 11vw;
+    gap: 8vw;
     margin: 0;
   }
   .js .proof-row {
@@ -1085,12 +1517,12 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
     padding-top: 5svh;
   }
   .js .proof-line {
-    font-size: min(58svh, 34vw);
+    font-size: min(46svh, 25vw);
     line-height: 0.8;
   }
   .js .proof-caption {
-    margin-top: 5svh;
-    font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+    margin-top: 4svh;
+    font-size: clamp(1.125rem, 1.4vw, 1.5rem);
     line-height: 1.3;
   }
   .js .proof-next {
@@ -1098,7 +1530,7 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
     max-width: 7.5em;
     padding: 0;
     border: 0;
-    font-size: min(13svh, 8vw);
+    font-size: min(11svh, 6vw);
     line-height: 0.95;
   }
 }
@@ -1111,6 +1543,10 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
 
 /* Case files */
 
+.case-anchor {
+  display: block;
+  scroll-margin-top: 8px; /* where the panel sticks */
+}
 .case {
   position: relative;
 }
@@ -1119,27 +1555,30 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
   background-color: var(--bg);
   border-top: 1px solid var(--line);
 }
-.case-dim {
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  opacity: 0;
-  pointer-events: none;
-}
+/* Large screens: each case is a frame of its own on the board, and they stack as you scroll */
 @media (min-width: 1024px) {
-  .case {
+  .case-list {
+    padding: 0 28px 28px;
+  }
+  .case.on-ink {
     position: sticky;
-    top: var(--nav-h);
+    top: calc(var(--nav-h) + 24px);
+    margin-bottom: 28px;
+    background: none;
+  }
+  .case:last-child {
+    margin-bottom: 0;
   }
   .case-inner {
     display: flex;
     align-items: center;
-    min-height: calc(100svh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h) - 64px);
+    border: 0;
   }
 }
 .case-index {
   font-family: var(--font-display);
-  font-size: clamp(5.5rem, 11vw, 10.5rem);
+  font-size: clamp(5.5rem, 8vw, 8rem);
   font-weight: 800;
   line-height: 0.78;
   letter-spacing: -0.05em;
@@ -1955,7 +2394,7 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
   flex: none;
   pointer-events: auto;
   will-change: transform;
-  height: clamp(220px, 34vw, 380px);
+  height: clamp(220px, 34vw, 310px);
   margin-right: 16px;
 }
 .photo img {
@@ -2139,7 +2578,7 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
     --strap: 112px;
   }
   .pass {
-    min-height: 350px;
+    min-height: 320px;
     padding: 48px 20px 18px;
   }
   .pass-role {
@@ -2167,7 +2606,7 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
 }
 @media (min-width: 1024px) {
   .toys {
-    grid-auto-rows: 340px;
+    grid-auto-rows: 300px;
   }
   .toy {
     grid-column: span 4;
@@ -2534,90 +2973,116 @@ html:not(.hero-build) .hero-photo:hover > .hero-photo-alt {
   }
 }
 
-/* What you actually get: a bento of four tiles, feature on top, benefit below. One tall, two stacked
-   beside it, one wide in signal green. */
-.bento {
-  display: flex;
-  flex-direction: column;
-  min-height: 15rem;
-  padding: 1.75rem;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: color-mix(in oklab, var(--fg) 3%, var(--bg));
-  transition: border-color 0.3s ease;
-}
-.bento:hover {
-  border-color: color-mix(in oklab, var(--fg) 30%, transparent);
-}
-.bento-signal {
-  border-color: var(--color-signal);
-  background: var(--color-signal);
-  color: var(--color-ink);
-}
-.bento-signal:hover {
-  border-color: var(--color-signal);
-}
-@media (min-width: 1024px) {
-  .bento {
-    padding: 2.25rem;
+/* Sticky notes (components/file/Note.tsx). In the components layer so utilities can place and size them. */
+@layer components {
+  .note {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 2vw, 28px);
+    background: var(--note);
+    color: var(--ink);
+    box-shadow: 0 18px 16px -16px rgb(12 12 13 / 0.45);
+    rotate: var(--turn);
+  }
+  .note[data-color="butter"] {
+    --note: #ffdf7e;
+  }
+  .note[data-color="peach"] {
+    --note: #ffb596;
+  }
+  .note[data-color="lime"] {
+    --note: var(--signal);
+  }
+  .note[data-color="white"] {
+    --note: #fffdf7;
+  }
+  .note .link {
+    text-decoration-color: currentColor;
+  }
+  .note-small {
+    padding: clamp(8px, 1vw, 14px);
+  }
+  .note-by {
+    margin-top: auto;
+    padding-top: 28px;
+    font-size: 0.8125rem;
+    line-height: 1;
+    opacity: 0.62;
   }
 }
-/* Not for everyone: the margin mark fills when its row is hovered */
-.segment-mark {
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--fg);
-  transition: background-color 200ms linear;
+@media (hover: hover) and (pointer: fine) {
+  [data-drag] {
+    cursor: grab;
+    user-select: none;
+  }
 }
-.segment:hover .segment-mark {
-  background: var(--signal);
-  border-color: var(--signal);
+[data-held] {
+  cursor: grabbing;
+}
+.note[data-held],
+[data-held] .note {
+  box-shadow: 0 34px 26px -20px rgb(12 12 13 / 0.5);
 }
 
-/* Quadrants (SWOT and 4Ps): hovering one dims the rest */
-.quad {
-  transition: opacity 250ms linear;
+/* Working with me: a note, an arrow and a box. On phones they stack and the arrow points down. */
+.flow {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
 }
-@media (hover: hover) {
-  .quads:has(.quad:hover) .quad:not(:hover) {
-    opacity: 0.35;
+.flow > div {
+  width: 100%;
+}
+.flow .label {
+  letter-spacing: 0.03em;
+}
+.flow-arrow {
+  width: 56px;
+  margin-block: 20px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  rotate: 90deg;
+}
+.flow-end {
+  padding: clamp(20px, 2vw, 28px);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.flow-end[data-last] {
+  background: var(--signal);
+}
+@media (min-width: 640px) {
+  .flow {
+    grid-template-columns: minmax(0, 0.66fr) 40px minmax(0, 1fr);
+    align-items: center;
+  }
+  .flow-arrow {
+    width: 40px;
+    margin-block: 0;
+    rotate: none;
+  }
+  .flow > div {
+    height: 100%;
   }
 }
+
+/* The scan's letters */
 .scan-letter {
   position: absolute;
-  top: 0.08em;
-  right: 0;
+  top: 18px;
+  right: 22px;
   font-family: var(--font-display);
-  font-size: clamp(6rem, 12vw, 11rem);
+  font-size: clamp(4.5rem, 9vw, 8rem);
   font-weight: 800;
   line-height: 0.8;
-  transition: color 250ms linear;
+  opacity: 0.16;
   pointer-events: none;
-}
-.quad:nth-child(odd) .scan-letter {
-  right: var(--gutter);
-}
-.quad:hover .scan-letter {
-  color: var(--signal);
-}
-.p-word {
-  position: relative;
-  padding-bottom: 0.08em;
-}
-.p-word::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: var(--signal);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.1, 1);
-}
-.quad:hover .p-word::after {
-  transform: none;
 }
 
 /* Idea panel: full screen, native popover */

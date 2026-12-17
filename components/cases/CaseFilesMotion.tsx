@@ -4,10 +4,11 @@ import { useEffect } from "react";
 import { cases } from "@/content/content";
 import { loadMotion, PLAY_ONCE, prefersReducedMotion } from "@/lib/motion";
 
+const GAP = 24; // canvas above and below a panel; matches .case in globals.css
 const LARGE = "(min-width: 1024px)";
 
 /**
- * Large screens: panels stick under the nav and stack, the covered panel scales to 0.94 and dims.
+ * Large screens: panels stick under the nav and stack, the covered panel scales to 0.94 and fades out.
  * A panel taller than the screen sticks lower, so its last line is reached before the next one covers it.
  * All sizes: titles rise out of a line mask.
  */
@@ -21,7 +22,7 @@ export function CaseFilesMotion() {
 
     const fit = () => {
       panels.forEach((p) => {
-        p.style.top = large.matches ? `${Math.min(navH(), window.innerHeight - p.offsetHeight)}px` : "";
+        p.style.top = large.matches ? `${Math.min(navH() + GAP, window.innerHeight - p.offsetHeight - GAP)}px` : "";
       });
     };
     fit();
@@ -66,13 +67,13 @@ export function CaseFilesMotion() {
                     scrollTrigger: {
                       trigger: next,
                       start: "top bottom",
-                      end: () => `top ${parseFloat(next.style.top) || navH()}px`,
+                      end: () => `top ${next.style.top ? parseFloat(next.style.top) : navH() + GAP}px`,
                       scrub: true,
                       invalidateOnRefresh: true,
                     },
                   })
-                  .to(panel.querySelector(".case-inner"), { scale: 0.94, transformOrigin: "50% 0%", ease: "none" }, 0)
-                  .to(panel.querySelector(".case-dim"), { opacity: 0.6, ease: "none" }, 0);
+                  .to(panel.querySelector(".case-inner"), { scale: 0.94, transformOrigin: "50% 0%", ease: "none", duration: 1 }, 0)
+                  .to(panel.querySelector(".case-inner"), { opacity: 0, ease: "none", duration: 0.4 }, 0.6);
               });
             });
           }, root);

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { file } from "@/content/content";
+import { CursorTag } from "@/components/file/CursorTag";
 import { hasFinePointer, loadMotion, prefersReducedMotion } from "@/lib/motion";
 
-/** Smooth scroll, the custom cursor and magnetic buttons. Nothing here runs with reduced motion. */
+/** Smooth scroll, the visitor's cursor and magnetic buttons. Nothing here runs with reduced motion. */
 export function MotionRoot() {
   const cursor = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLSpanElement>(null);
-  const label = useRef<HTMLSpanElement>(null);
+  const name = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -21,7 +22,7 @@ export function MotionRoot() {
 
         const lenis = new Lenis({
           autoRaf: false,
-          anchors: { offset: -72 },
+          anchors: true,
           prevent: (node) => Boolean(node.closest?.("#idea-panel")),
         });
         lenis.on("scroll", ScrollTrigger.update);
@@ -56,14 +57,13 @@ export function MotionRoot() {
           });
         });
 
-        /* Cursor: a signal dot that grows into a labelled circle over anything clickable */
+        /* The visitor's cursor, named "You". Over some links the name says what a click does instead. */
         const c = cursor.current;
-        const r = ring.current;
-        const l = label.current;
-        if (!c || !r || !l) return;
+        const n = name.current;
+        if (!c || !n) return;
         document.documentElement.classList.add("has-cursor");
-        const toX = gsap.quickTo(c, "x", { duration: 0.18, ease: "power3" });
-        const toY = gsap.quickTo(c, "y", { duration: 0.18, ease: "power3" });
+        const toX = gsap.quickTo(c, "x", { duration: 0.06, ease: "power2" });
+        const toY = gsap.quickTo(c, "y", { duration: 0.06, ease: "power2" });
         let current: Element | null = null;
 
         const move = (e: PointerEvent) => {
@@ -73,10 +73,7 @@ export function MotionRoot() {
           const target = (e.target as Element).closest?.("a, button, label, [data-cursor]") ?? null;
           if (target === current) return;
           current = target;
-          const text = target?.getAttribute("data-cursor") ?? "";
-          if (text) l.textContent = text;
-          gsap.to(r, { scale: text ? 1 : 0, duration: 0.3, ease: "power3.out" });
-          gsap.to(c.firstElementChild, { scale: target && !text ? 2 : 1, duration: 0.3, ease: "power3.out" });
+          n.textContent = target?.getAttribute("data-cursor") ?? file.you;
         };
         const hide = () => gsap.to(c, { opacity: 0, duration: 0.2 });
         /* An embedded site shows its own cursor */
@@ -102,10 +99,7 @@ export function MotionRoot() {
 
   return (
     <div ref={cursor} className="cursor" aria-hidden="true">
-      <span className="cursor-dot" />
-      <span ref={ring} className="cursor-bubble">
-        <span ref={label} className="cursor-label" />
-      </span>
+      <CursorTag name={file.you} nameRef={name} />
     </div>
   );
 }

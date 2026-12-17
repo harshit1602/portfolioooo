@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { loadMotion, prefersReducedMotion } from "@/lib/motion";
 import { DOT_PATH } from "./mapPath";
 
-/** Scrubs the dot along its curve while the map scrolls into view. */
+/** Drags the dot, and my cursor with it, along its curve while the map scrolls into view. */
 export function PositioningMotion() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -14,11 +14,17 @@ export function PositioningMotion() {
     loadMotion().then(({ gsap }) => {
       const dot = document.getElementById("map-dot");
       const plot = document.getElementById("map-plot");
-      if (cancelled || !dot || !plot) return;
+      const cursor = document.getElementById("map-cursor");
+      if (cancelled || !dot || !plot || !cursor) return;
       const { from, via, to } = DOT_PATH;
       const at = (p: number, i: 0 | 1) => (1 - p) ** 2 * from[i] + 2 * (1 - p) * p * via[i] + p ** 2 * to[i];
       const state = { p: 0 };
-      const place = () => dot.setAttribute("transform", `translate(${at(state.p, 0)} ${at(state.p, 1)})`);
+      const place = () => {
+        const [x, y] = [at(state.p, 0), at(state.p, 1)];
+        dot.setAttribute("transform", `translate(${x} ${y})`);
+        cursor.style.left = `${x}%`;
+        cursor.style.top = `${y}%`;
+      };
 
       const tween = gsap.fromTo(
         state,

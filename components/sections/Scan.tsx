@@ -1,35 +1,34 @@
 import { scan } from "@/content/content";
-import { SectionTitle } from "@/components/ui/SectionHead";
+import { Frame } from "@/components/file/Frame";
+import { Note, type NoteColor } from "@/components/file/Note";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 
-/* Hairlines only on the inner edges, so the four read as quadrants divided by a cross. */
-const edges = ["md:border-r md:border-b", "md:border-b", "md:border-r", ""];
+const LOOK: { color: NoteColor; turn: number }[] = [
+  { color: "lime", turn: -1 },
+  { color: "peach", turn: 0.8 },
+  { color: "butter", turn: 0.7 },
+  { color: "white", turn: -1.1 },
+];
 
-/** SWOT as four typographic quadrants. Hovering one dims the others and fills its letter. */
+/** SWOT as four sticky notes, each with its letter. */
 export function Scan() {
   return (
-    <section id={scan.id} aria-labelledby="scan-title" className="wrap py-[var(--section)]">
-      <SectionTitle num="09" note={scan.note} id="scan-title">
-        {scan.heading}
-      </SectionTitle>
+    <Frame id={scan.id} titleId="scan-title" note={scan.note} tone="board" place="left" className="wrap py-[var(--section)]">
+      <SectionTitle id="scan-title">{scan.heading}</SectionTitle>
 
-      <dl className="quads mt-14 grid md:mt-20 md:grid-cols-2">
+      <ul className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
         {scan.items.map((item, i) => (
-          <div
-            key={item.label}
-            className={`quad relative border-t border-line py-10 first:border-t-0 md:border-t-0 md:p-10 lg:p-14 ${edges[i]} ${
-              i % 2 === 0 ? "md:pl-0 lg:pl-0" : "md:pr-0 lg:pr-0"
-            }`}
-          >
-            <span className="scan-letter text-outline" aria-hidden="true">
-              {item.label.charAt(0)}
-            </span>
-            <dt className="relative font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-none font-bold tracking-[-0.02em]">
-              {item.label}
-            </dt>
-            <dd className="relative mt-5 max-w-[28em] md:mr-[clamp(6rem,11vw,10rem)]">{item.text}</dd>
-          </div>
+          <li key={item.label} className="grid">
+            <Note {...LOOK[i % LOOK.length]!} signed>
+              <span className="scan-letter" aria-hidden="true">
+                {item.label.charAt(0)}
+              </span>
+              <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-none tracking-[-0.02em]">{item.label}</h3>
+              <p className="mt-5 max-w-[26em] pr-[clamp(3rem,8vw,7rem)] leading-[1.5]">{item.text}</p>
+            </Note>
+          </li>
         ))}
-      </dl>
-    </section>
+      </ul>
+    </Frame>
   );
 }

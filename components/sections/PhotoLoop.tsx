@@ -5,7 +5,7 @@ import { CurvedLoop } from "./CurvedLoop";
 import { LoopVideo } from "./LoopVideo";
 
 const GAP = 16;
-const HEIGHT = 380; // large screens; see .photo in globals.css
+const HEIGHT = 310; // large screens; see .photo in globals.css
 const SPEED = 45; // px a second
 const WIDEST = 2600; // one run of photos has to be at least as wide as the screen
 

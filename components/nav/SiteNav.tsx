@@ -1,14 +1,6 @@
-import { cases, closing, experience, hero, proof, site, writing } from "@/content/content";
+import { hero, site } from "@/content/content";
 import { IdeaTrigger } from "@/components/idea/IdeaTrigger";
-
-/* Plain labels: the headings on the page tell the story, the nav helps people find things. */
-const navLinks = [
-  { id: proof.id, label: "Proof" },
-  { id: cases.id, label: cases.label },
-  { id: experience.id, label: "Experience" },
-  { id: writing.id, label: "Writing" },
-  { id: closing.id, label: "Contact" },
-];
+import { NavMiddle } from "./NavMiddle";
 
 export function SiteNav() {
   return (
@@ -23,17 +15,7 @@ export function SiteNav() {
         >
           {site.handle}
         </a>
-        <nav aria-label="Sections" className="hidden lg:block">
-          <ul className="flex items-center gap-6 text-[0.9375rem] whitespace-nowrap xl:gap-7">
-            {navLinks.map((l) => (
-              <li key={l.id}>
-                <a href={`#${l.id}`} className="link">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <NavMiddle />
         <IdeaTrigger className="btn btn-primary btn-sm nav-cta" data-magnetic="">
           {hero.primaryCta}
         </IdeaTrigger>
